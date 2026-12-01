@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--aq:#5fd8da;--aq2:#17898d;--ink:#0d3a3f;--mut:#58797c;--bg:#eefafa;--card:#fff;--line:#cfeaea;--ok:#1fb86b;--warn:#f08a1c;--bad:#e5393b;--fs:100%}
+:root{--aq:#5fd8da;--aq2:#17898d;--ink:#0d3a3f;--mut:#4f6f73;--bg:#bcdde8;--card:#fff;--line:#cfeaea;--ok:#1fb86b;--warn:#f08a1c;--bad:#e5393b;--fs:100%}
 html.dark{--ink:#e4f9f9;--mut:#8fb7ba;--bg:#061c1f;--card:#0d2c30;--line:#1c4a4f;--aq2:#5fd8da}
 html.hc{--ink:#000;--mut:#222;--bg:#fff;--card:#fff;--line:#000;--aq2:#005f63}
 html.hc.dark{--ink:#fff;--mut:#ddd;--bg:#000;--card:#000;--line:#fff;--aq2:#7ff}
@@ -23,7 +23,7 @@ html.nomo *{transition:none!important;animation:none!important;scroll-behavior:a
 html{font-size:var(--fs)}
 body{font:400 1rem/1.5 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh}
 [hidden]{display:none!important}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--aq2);outline-offset:2px}
 .ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -34,6 +34,8 @@ h1{font-size:2.2rem}h2{font-size:1.6rem}h3{font-size:1.25rem}
 html.hc .btn{background:var(--ink);color:var(--bg)}
 .btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .btn.sm{width:auto;min-height:40px;padding:0 1rem}
+.btn.bad{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.2rem}
 .ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative}
 .ibtn:hover{background:var(--line)}
@@ -84,6 +86,7 @@ main{padding:1.5rem 2rem}
 .wide{grid-column:1/-1}
 .stack{display:grid;gap:1rem}
 .big{font:700 2.6rem/1 'Cormorant Garamond',serif}
+.when{font-size:.78rem;color:var(--mut);margin-top:.7rem}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block}
 .dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
 .ex{width:20px;height:20px;border-radius:50%;background:var(--bad);color:#fff;font:800 13px/1 Figtree;display:inline-grid;place-items:center}
@@ -92,9 +95,6 @@ main{padding:1.5rem 2rem}
 .bar{height:12px;border-radius:8px;background:var(--line);position:relative;margin:.8rem 0 .3rem}
 .bar .z{position:absolute;top:0;bottom:0;background:var(--ok);opacity:.35;border-radius:8px}
 .bar .m{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--ink);transform:translateX(-3px)}
-.pump{width:110px;height:110px;border-radius:50%;background:var(--line);display:grid;place-items:center;margin:.6rem auto;transition:background .3s}
-.pump .ic{width:44px;height:44px}
-.pump[aria-pressed=true]{background:var(--aq);color:#06292c;box-shadow:0 0 0 8px color-mix(in srgb,var(--aq) 30%,transparent)}
 .prod{display:grid;gap:.3rem;margin-top:.8rem}
 .lvl{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.lvl i{display:block;height:100%;background:var(--aq2)}.lvl.low i{background:var(--warn)}
 input[type=range]{width:100%;accent-color:var(--aq2)}
@@ -111,6 +111,7 @@ input[type=range]{width:100%;accent-color:var(--aq2)}
 .sw span.t{width:46px;height:26px;border-radius:14px;background:var(--line);position:relative;flex:none}
 .sw span.t::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--mut);transition:left .2s}
 .sw[aria-pressed=true] span.t{background:var(--aq2)}.sw[aria-pressed=true] span.t::after{left:23px}
+.sw:disabled{opacity:.45;cursor:not-allowed}
 dialog{border:1px solid var(--line);border-radius:22px;padding:1.4rem;width:min(460px,92vw);background:var(--card);color:var(--ink);margin:auto}
 dialog::backdrop{background:#0008}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:14px;max-width:90vw;z-index:9}
@@ -120,6 +121,11 @@ input[type=date],input[type=time],input[type=number]{width:100%;min-height:46px;
 .strip{display:flex;align-items:center;gap:1rem;border-radius:22px;padding:1.1rem 1.3rem;border:2px solid var(--line);border-left-width:12px;background:var(--card)}
 .strip.s0{border-color:var(--ok)}.strip.s1{border-color:var(--warn)}.strip.s2{border-color:var(--bad)}
 .strip .dot{width:26px;height:26px;flex:none}.strip .ex{width:30px;height:30px;font-size:18px;flex:none}
+/* aviso da tela inicial: mesmo formato, tamanho menor */
+#banner .strip{padding:.6rem 1rem;gap:.7rem;border-left-width:8px;border-radius:16px}
+#banner .strip h2{font-size:1.2rem;line-height:1.15}
+#banner .strip .mut{font-size:.86rem!important;line-height:1.35}
+#banner .strip .dot{width:18px;height:18px}#banner .strip .ex{width:22px;height:22px;font-size:14px}
 .danger{position:sticky;top:0;z-index:5;background:var(--dng);color:#fff;border-radius:16px;padding:.9rem 1.1rem;display:flex;gap:.7rem;align-items:flex-start;margin-bottom:1rem}
 html.hc .danger{background:#000;color:#fff;border:3px solid #fff}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
@@ -131,8 +137,9 @@ hr{border:0;border-top:1px solid var(--line);margin:1rem 0}
 select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 .8rem;color:var(--ink)}
 .hgrid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
 @media(min-width:720px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.home{grid-template-areas:"ph cl" "pump sys" "stock next" "cnt next" "conn conn"}
-#cPh{grid-area:ph}#cCl{grid-area:cl}#cPump{grid-area:pump}#cSys{grid-area:sys}#cStock{grid-area:stock}#cCount{grid-area:cnt}#cNext{grid-area:next}#cConn{grid-area:conn}}
+.home{grid-template-areas:"ph orp" "pump pump" "next sys" "next cnt" "conn conn"}
+.ctl2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+#cPh{grid-area:ph}#cOrp{grid-area:orp}#cPump{grid-area:pump}#cSys{grid-area:sys}#cCount{grid-area:cnt}#cNext{grid-area:next}#cConn{grid-area:conn}}
 .cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
 .cnt b{font:700 2rem/1.1 'Cormorant Garamond',serif;display:block}
 .mini{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.8rem;padding:.55rem .8rem;border-radius:12px;background:var(--bg);font-size:.9rem}
@@ -140,7 +147,21 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
 .ag{display:flex;justify-content:space-between;align-items:center;padding:0 0 0 .2rem;border-bottom:1px solid var(--line);font-size:.95rem}
 .ag.past{color:var(--mut);opacity:.7}
 .ag .ibtn{width:38px;height:38px}
-.pump:disabled{opacity:.45;cursor:not-allowed}
+.plive{display:grid;gap:.45rem;margin:.6rem 0 .2rem;padding:.75rem .9rem;border-radius:14px;border:2px solid var(--line)}
+.plive.on{border-color:var(--aq2);background:color-mix(in srgb,var(--aq) 22%,var(--card))}
+.plive .row{gap:.6rem}.pdot{width:14px;height:14px;border-radius:50%;background:var(--line);flex:none}
+.plive.on .pdot{background:var(--aq2);animation:pul 1.1s infinite}
+@keyframes pul{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--aq2) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.pchips{display:flex;gap:.5rem;flex-wrap:wrap}.pchip{font-size:.82rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--mut)}
+.pchip.on{background:var(--aq2);color:#fff}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.ln>span:last-child{text-align:right}.ln .dot,.ln .ex{vertical-align:-2px;width:12px;height:12px}.ln .ex{width:16px;height:16px;font-size:11px}
+.li2{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:.8rem;padding:.6rem .2rem;border-bottom:1px solid var(--line);align-items:center;font-size:.92rem}
+.li2 .dot{width:12px;height:12px;vertical-align:-1px}.li2 .ex{width:16px;height:16px;font-size:11px}
+@media(max-width:600px){.li2{grid-template-columns:1fr}}
+.st{margin:.4rem 0 .2rem;padding:.6rem .8rem;border-radius:12px;background:var(--bg);font-size:.92rem}
+.sub{font-size:1.02rem;margin-top:1.1rem}
+.ctl2{display:grid;align-items:start}
 </style>
 </head>
 <body>
@@ -170,8 +191,8 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
  <div class="intro">
   <div class="track" id="track">
    <div class="slide"><svg class="art logo" viewBox="0 0 100 100"><use href="#logo"/></svg><h1>Conheça a AquaSense</h1><p class="mut">Cuidamos da água da sua piscina o dia todo, para você só se preocupar em nadar.</p></div>
-   <div class="slide"><svg class="art" viewBox="0 0 260 200" fill="none" stroke="var(--aq)" stroke-width="5" stroke-linecap="round"><rect x="40" y="40" width="180" height="120" rx="24"/><path d="M70 120c20-24 30 16 50-8s30 14 70-12"/><circle cx="70" cy="75" r="9"/><circle cx="100" cy="75" r="9" stroke="var(--warn)"/></svg><h1>Sensores que medem por você</h1><p class="mut">Um ESP32 lê o pH e o cloro e envia os valores em tempo real.</p></div>
-   <div class="slide"><svg class="art" viewBox="0 0 260 200" fill="none" stroke="var(--aq)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="85" y="20" width="90" height="160" rx="18"/><path d="M130 70v26M110 82a24 24 0 1 0 40 0"/><path d="M110 148h40"/></svg><h1>Controle em qualquer tela</h1><p class="mut">Veja o diagnóstico, ligue a bomba e baixe o histórico no celular ou no notebook.</p></div>
+   <div class="slide"><svg class="art" viewBox="0 0 260 200" fill="none" stroke="var(--aq)" stroke-width="5" stroke-linecap="round"><rect x="40" y="40" width="180" height="120" rx="24"/><path d="M70 120c20-24 30 16 50-8s30 14 70-12"/><circle cx="70" cy="75" r="9"/><circle cx="100" cy="75" r="9" stroke="var(--warn)"/></svg><h1>Sensores que medem por você</h1><p class="mut">Um ESP32 lê o pH e o ORP e envia os valores em tempo real.</p></div>
+   <div class="slide"><svg class="art" viewBox="0 0 260 200" fill="none" stroke="var(--aq)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="85" y="20" width="90" height="160" rx="18"/><path d="M130 70v26M110 82a24 24 0 1 0 40 0"/><path d="M110 148h40"/></svg><h1>Controle em qualquer tela</h1><p class="mut">Veja o diagnóstico, controle as bombas e baixe o histórico no celular ou no notebook.</p></div>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   <div class="row sp">
@@ -211,19 +232,34 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
    <div id="banner"></div>
    <div class="hgrid home">
     <div class="card" id="cPh"></div>
-    <div class="card" id="cCl"></div>
-    <div class="card" id="cPump" style="text-align:center;display:grid;align-content:center">
-     <h3>Bomba</h3><p class="mut" id="pumpTxt">Desligada</p>
-     <button class="pump" id="pump" aria-pressed="false" aria-label="Ligar ou desligar a bomba"><svg class="ic"><use href="#i-pow"/></svg></button>
-    </div>
-     <div class="card" id="cSys">
-      <div class="row sp"><h3>Sistema</h3><svg class="ic"><use href="#i-pause"/></svg></div>
-      <p id="psInfo" style="font-weight:600;margin:.4rem 0 .8rem"></p>
-      <label id="psLbl">Pausar por<select id="psSel"><option value="1">1 hora</option><option value="6">6 horas</option><option value="24" selected>24 horas</option><option value="168">7 dias</option><option value="0">Até eu reativar</option></select></label>
-      <button class="btn sm" id="psBtn" style="margin-top:.8rem">Pausar sistema</button>
+    <div class="card" id="cOrp"></div>
+    <div class="card" id="cPump">
+     <div class="row sp"><h3>Controle do ESP32</h3><svg class="ic"><use href="#i-pow"/></svg></div>
+     <div class="st" id="ctlInfo" aria-live="polite">Aguardando o estado do ESP32.</div>
+     <div class="plive" id="pumpLive" aria-live="polite"></div>
+     <button class="sw" id="swEspAuto" aria-pressed="false">Dosagem automática<span class="t"></span></button>
+     <div class="ctl2"><div>
+     <h3 class="sub">Dose manual</h3>
+     <div class="f2" style="margin-top:.5rem">
+      <label>Bomba<select id="dsB"><option value="ph_menos">pH− (redutor)</option><option value="cloro">Cloro</option></select></label>
+      <label>Tempo (s)<input id="dsS" type="number" min="0.5" max="30" step="0.5" value="2"></label>
      </div>
-    <div class="card" id="cStock"><div class="row sp"><h3>Armazenamento</h3><svg class="ic"><use href="#i-box"/></svg></div><p class="mut" style="font-size:.9rem">As bombas descontam sozinhas a cada dose. Ajuste quando reabastecer.</p><div id="stock"></div></div>
-    <div class="card" id="cCount"></div>
+     <p class="mut" id="dsMl" style="font-size:.85rem;margin-top:.3rem"></p>
+     <div class="f2" style="margin-top:.6rem">
+      <button class="btn sm" id="dsGo">Dosar</button>
+      <button class="btn sm bad" id="stopAll">Parar tudo</button>
+     </div>
+     </div><div>
+     <h3 class="sub">Ajustes do ESP32</h3>
+     <div class="f2" style="margin-top:.5rem">
+      <label>pH alvo<input id="ajPh" type="number" min="7.2" max="7.6" step="0.1"></label>
+      <label>ORP alvo (mV)<input id="ajOrp" type="number" min="550" max="750" step="10"></label>
+     </div>
+     <label style="margin-top:.6rem">Volume de água do reservatório (litros)<input id="ajVol" type="number" min="0.5" max="50" step="0.1"></label>
+     <button class="btn alt sm" id="ajGo" style="margin-top:.8rem">Salvar ajustes no ESP32</button>
+     </div></div>
+     <p class="mut" id="cmdSt" style="font-size:.85rem;margin-top:.7rem" aria-live="polite"></p>
+    </div>
     <div class="card" id="cNext">
      <div class="row sp"><h3>Próxima medição</h3><svg class="ic"><use href="#i-cal"/></svg></div>
      <p id="nmInfo" style="font-weight:600;margin:.4rem 0 .8rem"></p>
@@ -238,6 +274,13 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
       <button class="btn sm" id="auSave" style="margin-top:.8rem">Salvar medição automática</button>
      </div>
     </div>
+     <div class="card" id="cSys">
+      <div class="row sp"><h3>Sistema</h3><svg class="ic"><use href="#i-pause"/></svg></div>
+      <p id="psInfo" style="font-weight:600;margin:.4rem 0 .8rem"></p>
+      <label id="psLbl">Pausar por<select id="psSel"><option value="1">1 hora</option><option value="6">6 horas</option><option value="24" selected>24 horas</option><option value="168">7 dias</option><option value="0">Até eu reativar</option></select></label>
+      <button class="btn sm" id="psBtn" style="margin-top:.8rem">Pausar sistema</button>
+     </div>
+    <div class="card" id="cCount"></div>
      <div class="card" id="cConn">
       <div class="row sp"><h3>Conexões</h3><button class="btn alt sm" id="connRun"><svg class="ic"><use href="#i-ref"/></svg>Verificar</button></div>
       <div id="connB"></div>
@@ -248,25 +291,33 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
   <section id="p-hist" class="page stack" hidden>
    <div class="row sp" style="flex-wrap:wrap">
     <h2>Histórico</h2>
-    <div class="row"><div class="seg" role="group" aria-label="Período"><button id="d15" aria-pressed="true">15 dias</button><button id="d30" aria-pressed="false">30 dias</button></div>
+    <div class="row"><div class="seg" role="group" aria-label="Período"><button id="d15" aria-pressed="false">15 dias</button><button id="d30" aria-pressed="true">30 dias</button></div>
     <button class="btn sm" id="csv"><svg class="ic"><use href="#i-dl"/></svg>Baixar</button></div>
    </div>
-   <div class="grid"><div class="card chart"><h3>pH</h3><div id="chPh"></div><div class="mini" id="avPh"></div></div><div class="card chart"><h3>Cloro (ORP, mV)</h3><div id="chCl"></div><div class="mini" id="avCl"></div></div></div>
+   <div class="grid"><div class="card chart"><h3>pH</h3><div id="chPh"></div><div class="mini" id="avPh"></div></div><div class="card chart"><h3>ORP (mV)</h3><div id="chOrp"></div><div class="mini" id="avOrp"></div></div></div>
    <div class="card"><div class="list" id="list"></div></div>
   </section>
   <section id="p-sys" class="page stack" hidden>
-   <h2>Sistema</h2>
+   <div class="row sp" style="flex-wrap:wrap"><h2>Sistema</h2><div class="row"><button class="btn alt sm" id="sysMed">Medir agora</button><button class="btn sm" id="sysRef"><svg class="ic"><use href="#i-ref"/></svg>Atualizar</button></div></div>
+   <p class="mut" id="sysCmdSt" style="font-size:.85rem" aria-live="polite"></p>
    <div class="grid">
+    <div class="card"><div class="row sp"><h3>Estado do ESP32</h3><svg class="ic"><use href="#i-gear"/></svg></div><div id="sEsp"></div></div>
+    <div class="card"><h3>Sensores agora</h3><div id="sSen"></div></div>
+    <div class="card"><h3>Bombas</h3><div id="sBom"></div><button class="btn alt sm" id="sysDest" style="margin-top:.8rem">Destravar bombas</button></div>
+    <div class="card"><h3>Metas e regras da dosagem</h3><div id="sMet"></div></div>
+    <div class="card"><h3>Calibração das sondas (ESP32)</h3><div id="sCal"></div></div>
     <div class="card"><div class="row sp"><h3>Diagnóstico do sistema</h3><button class="btn alt sm" id="diagRun">Testar</button></div><div id="diag"></div></div>
-    <div class="card"><h3>Calibração dos sensores</h3>
+    <div class="card wide"><h3>Últimas doses e alarmes</h3><div class="list" id="sEvt"></div></div>
+    <div class="card"><h3>Comandos enviados ao ESP32</h3><div class="list" id="sCmd"></div></div>
+    <div class="card"><h3>Ajuste fino das leituras (no app)</h3>
      <p class="mut" style="font-size:.9rem;margin:.3rem 0 1rem">O ajuste (offset) é somado à leitura do sensor. Os dados originais do banco não são alterados.</p>
      <div class="stack" style="gap:1.2rem">
       <div><h3 style="font-size:1.1rem">Sensor de pH</h3><p class="mut" id="cPhRaw" style="font-size:.9rem"></p>
        <div class="f2" style="margin-top:.5rem"><label>Ajuste (offset)<input id="cPhO" type="number" step="0.01" value="0"></label><label>Valor de referência<input id="cPhR" type="number" step="0.01" placeholder="ex.: 7.00"></label></div>
        <button class="btn alt sm" id="cPhA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div>
-      <div><h3 style="font-size:1.1rem">Sensor de cloro</h3><p class="mut" id="cClRaw" style="font-size:.9rem"></p>
-       <div class="f2" style="margin-top:.5rem"><label>Ajuste (offset, mV)<input id="cClO" type="number" step="1" value="0"></label><label>Valor de referência<input id="cClR" type="number" step="1" placeholder="ex.: 256"></label></div>
-       <button class="btn alt sm" id="cClA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div>
+      <div><h3 style="font-size:1.1rem">Sensor de ORP</h3><p class="mut" id="cOrpRaw" style="font-size:.9rem"></p>
+       <div class="f2" style="margin-top:.5rem"><label>Ajuste (offset, mV)<input id="cOrpO" type="number" step="1" value="0"></label><label>Valor de referência (mV)<input id="cOrpR" type="number" step="1" placeholder="ex.: 256"></label></div>
+       <button class="btn alt sm" id="cOrpA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div>
       <p class="mut" id="calEm" style="font-size:.9rem"></p>
       <div><button class="sw" id="swCalA" aria-pressed="false">Calibração automática<span class="t"></span></button>
        <div id="calAB" hidden style="margin-top:.8rem"><label>Repetir a cada<select id="calAD"><option value="7">7 dias</option><option value="15">15 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></label><p class="mut" id="calAInfo" style="font-size:.9rem;margin-top:.5rem"></p><p class="mut" style="font-size:.85rem">O app agenda; o ESP32 precisa executar a calibração.</p></div></div>
@@ -307,197 +358,265 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
 <div id="toast" role="status" hidden></div>
 
 <script>
-/* =====================================================================
-   INTEGRACAO COM O SUPABASE (firmware 2.4 + supabase_setup.sql)
-   O ESP32 grava:  leituras_piscina (1 linha a cada 30 s: ph, orp_mv...)
-                   dispositivos     (estado atual: auto, bomba ativa, travas, metas, calibracao)
-                   eventos_dosagem  (cada dose) -> o banco desconta do estoque sozinho
-   O app grava:    comandos         (medir, parar, auto_off, auto_on...) -> o ESP32 busca a cada 10 s
-                   config_piscina   (agenda, pausa, ajustes do app)
-                   estoque          (quando o usuario reabastece)
-   O sensor mede ORP (mV), nao cloro em ppm: o card "Cloro" mostra o ORP.
-   ===================================================================== */
+/* ================= CONFIGURAÇÃO ================= */
 const SB_URL='https://iegajmveitocvwfmsazh.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImllZ2FqbXZlaXRvY3Z3Zm1zYXpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5NjM3MzcsImV4cCI6MjA5MDUzOTczN30.Y5MyjzYErEaTLBbUgJO19IAGLRpksMp5vWvSSHqTlxI';
-const DISP='aquasense-01'; // igual ao DISPOSITIVO_ID do firmware
-const T_READ='leituras_piscina',T_CFG='config_piscina',T_DEV='dispositivos',T_CMD='comandos',T_EST='estoque';
-const ESP_TIMEOUT_MIN=3;   // o ESP32 envia a cada 30 s; 3 min sem sinal = desconectado
-const LIM_RAW=500;         // leituras mais recentes para a tela Inicio (~4 h com o ESP32 enviando a cada 30 s)
-const SKIP_LOGIN=true;     // true = pula intro e login (modo teste). Exige o bloco OPCIONAL A do SQL.
+const T_READ='leituras_piscina',T_CFG='config_piscina',T_DEV='dispositivos',T_CMD='comandos';
+const DEV_ID='aquasense-01';      // mesmo DISPOSITIVO_ID do firmware
+const COLS='id,created_at,medido_em,ph,orp_mv';
+const ESP_TIMEOUT_MIN=3;          // o ESP32 envia a cada 30 s; 3 min sem nada = sem sinal
+const POLL_MS=15000;              // reserva: busca leituras novas mesmo se o tempo real cair
+const SKIP_LOGIN=true;            // true = pula intro e login (modo teste). Exige o bloco OPCIONAL A do supabase_setup.sql.
+const VAZAO_ML_S=50/40.7;         // vazão das bombas medida no firmware (50 ml em 40,7 s)
 const sb=window.supabase?supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ls={g:(k,d)=>{try{const v=localStorage.getItem('as_'+k);return v==null?d:JSON.parse(v)}catch{return d}},s:(k,v)=>{try{localStorage.setItem('as_'+k,JSON.stringify(v))}catch{}}};
-let user=null,rows=[],hist=[],histRaw=[],last=null,dev=null,est=null,estSig='',period=15,pumpOn=false,demo=false,timer=null,rt=null,lastS=0,lastDanger=false,cmdBusy=false,
- net={db:null,ms:0,at:null,err:'',total:null,c7:null,hoje:null},tbl={read:null,hist:null,cfg:null,dev:null,cmd:null,est:null};
-let alvo={ph:7.4,orp:700}; // atualizado com ph_alvo e orp_alvo_mv que o ESP32 informa
-const CFG0={prox:null,agenda:[],auto:false,dias:1,hora:'08:00',inicio:null,calPh:0,calCl:0,calEm:null,calAuto:false,calAutoDias:30,pausado:false,pausaAte:null};let cfg=Object.assign({},CFG0);
+let user=null,rows=[],hist=null,histT=0,period=30,timer=null,lastS=-1,lastDanger=false,moreEnd=false,
+    net={db:null,ms:0,at:null,err:''},tbl={read:null,cfg:null,dev:null,evt:null,cmd:null},
+    dev=null,cnt={total:null,d7:null,hoje:null,at:null,err:'',aprox:false},cntT=null,rt=null,rtOk=false,ORP_ALVO=700;
+const CFG0={prox:null,agenda:[],auto:false,dias:1,hora:'08:00',inicio:null,calPh:0,calOrp:0,calEm:null,calAuto:false,calAutoDias:30,pausado:false,pausaAte:null};let cfg=Object.assign({},CFG0);
 const fmt=t=>t.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const fmtL=t=>t.toLocaleDateString('pt-BR')+' às '+t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
 function view(n){['intro','login','app'].forEach(i=>$('#'+i).hidden=i!==n)}
+const errMsg=e=>{if(!e)return '';const m=e.message||String(e);
+ if(e.code==='42501'||/permission denied|row-level security|JWT/i.test(m))return 'Sem permissão para ler o banco. Rode o bloco OPCIONAL A do supabase_setup.sql (modo teste) ou mude SKIP_LOGIN para false e entre com sua conta.';
+ if(e.code==='42P01'||e.code==='PGRST205'||/does not exist|Could not find the table/i.test(m))return 'Tabela não encontrada. Rode o supabase_setup.sql no Supabase.';
+ if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'Sem internet ou servidor fora do ar.';
+ return m};
 
-/* ---- status (faixas seguem as metas do ESP32) ---- */
+/* ---- status ---- */
 const band=(v,a,b,c,d)=>isNaN(v)?0:(v<a||v>d)?2:(v<b||v>c)?1:0;
-const phLo=()=>+(alvo.ph-0.2).toFixed(1),phHi=()=>+(alvo.ph+0.2).toFixed(1),orLo=()=>alvo.orp-50,orHi=()=>alvo.orp+50;
-const phS=v=>band(v,6.8,phLo(),phHi(),8.0),clS=v=>band(v,alvo.orp-100,orLo(),orHi(),900);
+const orpLim=()=>({a:ORP_ALVO-100,b:ORP_ALVO-50,c:ORP_ALVO+50,d:900}); // alvo 700: alerta <600 ou >900, ideal 650–750 (igual ao firmware)
+const phS=v=>band(v,6.8,7.2,7.6,8.0),orS=v=>{const l=orpLim();return band(v,l.a,l.b,l.c,l.d)};
+const st=r=>Math.max(phS(r.ph),isNaN(r.orp)?1:orS(r.orp));
 const LBL=['Ideal','Atenção','Alerta'];
-const BNOME={ph_menos:'redutor de pH',ph_mais:'elevador de pH',cloro:'cloro',nenhuma:'nenhuma'};
 const dot=s=>s==0?`<i class="dot ok" role="img" aria-label="Ideal"></i>`:s==1?`<i class="dot warn" role="img" aria-label="Atenção"></i>`:`<b class="ex" role="img" aria-label="Alerta">!</b>`;
-function tips(r){const o=[];if(r.ph<phLo())o.push('pH baixo: adicione elevador de pH (não há bomba para subir o pH).');if(r.ph>phHi())o.push('pH alto: adicione redutor de pH.');if(r.cl<orLo())o.push('Cloro baixo (ORP): adicione cloro e mantenha a bomba ligada.');if(r.cl>orHi())o.push('Cloro alto (ORP): evite o banho até o nível baixar.');return o}
+function tips(r){const o=[],L=orpLim();
+ if(r.ph<7.2)o.push('pH baixo: adicione elevador de pH.');if(r.ph>7.6)o.push('pH alto: adicione redutor de pH.');
+ if(isNaN(r.orp))o.push('ORP sem leitura: confira a caneta de ORP e o ADS1115.');
+ else{if(r.orp<L.b)o.push('ORP baixo: pouco sanitizante na água. Adicione cloro e mantenha a bomba ligada.');if(r.orp>L.c)o.push('ORP acima do ideal: excesso de sanitizante. Evite o banho até baixar.')}
+ return o}
 
-/* ---- data ---- */
+/* ---- dados (somente medições reais do banco) ---- */
 const num=v=>v==null||v===''?NaN:parseFloat(v);
-const norm=r=>({t:new Date(r.created_at||r.hora||r.horario||r.data||r.inserted_at),ph:num(r.ph??r.pH)+cfg.calPh,cl:num(r.orp_mv??r.orp??r.cloro)+cfg.calCl,n:+r.leituras||1});
-const valid=r=>!isNaN(r.t)&&!isNaN(r.ph)&&!isNaN(r.cl);
-// Consulta em leituras_piscina. Se a tabela for antiga (sem dispositivo_id), le sem esse filtro.
-let useDisp=true;
-const qRead=(sel,opt)=>{let x=sb.from(T_READ).select(sel||'*',opt);return useDisp?x.eq('dispositivo_id',DISP):x};
-// Ultimas leituras (tela Inicio). Sem filtro de data: mostra a ultima medicao que existir, mesmo antiga.
+const norm=r=>({x:r,id:r.id,ca:r.created_at,t:new Date(r.medido_em||r.created_at),ph:num(r.ph)+(+cfg.calPh||0),orp:num(r.orp_mv)+(+cfg.calOrp||0)});
+const valid=r=>!isNaN(r.t)&&!isNaN(r.ph);
 async function load(){
- let data=null,t0=Date.now();
- if(!sb){Object.assign(net,{db:false,ms:0,at:new Date(),err:'A biblioteca do Supabase não carregou. Verifique a internet.'});tbl.read=false}
- else{
-  let q=await qRead().order('created_at',{ascending:false}).limit(LIM_RAW);
-  if(q.error&&useDisp){useDisp=false;q=await qRead().order('created_at',{ascending:false}).limit(LIM_RAW)}
-  if(q.error)q=await qRead().limit(3000);
-  Object.assign(net,{db:!q.error,ms:Date.now()-t0,at:new Date(),err:q.error?q.error.message:''});tbl.read=!q.error;
-  if(q.error)console.warn(q.error);
-  else{
-   data=q.data.map(norm).filter(valid).sort((a,b)=>b.t-a.t);
-   last=q.data.find(x=>+new Date(x.created_at||0)===+(data[0]&&data[0].t))||q.data[0]||null;
-   const day=new Date();day.setHours(0,0,0,0);
-   const cnt=f=>{let x=qRead('*',{count:'exact',head:true});if(f)x=x.gte('created_at',f.toISOString());return x};
-   const [a,b,c]=await Promise.all([cnt(),cnt(new Date(Date.now()-7*864e5)),cnt(day)]);
-   net.total=a.error?null:a.count;net.c7=b.error?null:b.count;net.hoje=c.error?null:c.count;
-  }
- }
- // Só leituras reais do banco. Sem leitura = telas vazias (nada de dados de exemplo).
- rows=data||[];demo=!rows.length;
- if(!histRaw.length&&rows.length){histRaw=rows;hist=rows}
- setSrc();
+ const t0=Date.now();
+ if(!sb){net={db:false,ms:0,at:new Date(),err:'A biblioteca do Supabase não carregou. Verifique a internet.'};tbl.read=false;renderAll();return}
+ const q=await sb.from(T_READ).select('*').order('created_at',{ascending:false}).limit(1000);
+ net={db:!q.error||!/internet/.test(errMsg(q.error)),ms:Date.now()-t0,at:new Date(),err:errMsg(q.error)};tbl.read=!q.error;
+ if(q.error)console.warn(q.error);
+ else{rows=q.data.map(norm).filter(valid);moreEnd=q.data.length<1000;await Promise.all([loadCounts(),loadHist(),loadDev(),loadEvts(),loadCmds()])}
  renderAll();
 }
-// Historico de 30 dias: as leituras reais, uma por uma, direto da tabela.
-// Acima de HIST_CAP leituras, os graficos usam a media por hora (historico()) para cobrir os 30 dias.
-const HIST_CAP=20000;
-async function loadHist(){
- if(!sb)return;
- const from=new Date(Date.now()-30*864e5).toISOString();
- let all=[],off=0,capped=false,err=null;
- for(;;){const r=await qRead().gte('created_at',from).order('created_at',{ascending:false}).range(off,off+999);
-  if(r.error){err=r.error;break}all=all.concat(r.data);if(r.data.length<1000)break;off+=1000;if(off>=HIST_CAP){capped=true;break}}
- tbl.hist=!err;if(err){console.warn(err);if(!histRaw.length){histRaw=rows;hist=rows}renderAll();return}
- histRaw=all.map(norm).filter(valid).sort((a,b)=>b.t-a.t);hist=histRaw;
- if(capped){const h=await sb.rpc('historico',{p_dias:30,p_disp:DISP});const hh=h.error?[]:(h.data||[]).map(norm).filter(valid).sort((a,b)=>b.t-a.t);if(hh.length)hist=hh}
- renderAll();
+// contagem direto do banco. GET com range(0,0): traz 1 linha e o total vem no cabeçalho
+// Content-Range (o modo "head" usa HEAD e falha em alguns navegadores e proxies).
+async function loadCounts(){
+ if(!sb)return;const day=new Date();day.setHours(0,0,0,0);const w7=new Date(Date.now()-7*864e5);
+ const c=f=>{let q=sb.from(T_READ).select('id',{count:'exact'});if(f)q=q.gte('created_at',f.toISOString());return q.order('created_at',{ascending:false}).range(0,0)};
+ const [a,b,d]=await Promise.all([c(),c(w7),c(day)]);
+ const e=a.error||b.error||d.error;
+ if(e||a.count==null||b.count==null||d.count==null){
+  if(e)console.warn('contagem:',e);
+  // reserva: conta com as leituras já carregadas no app
+  cnt={total:rows.length,d7:rows.filter(x=>new Date(x.ca)>=w7).length,hoje:rows.filter(x=>new Date(x.ca)>=day).length,at:new Date(),aprox:true,err:e?errMsg(e):'O banco não devolveu a contagem.'};
+ }else cnt={total:a.count,d7:b.count,hoje:d.count,at:new Date(),aprox:false,err:''};
 }
-const reloadAll=async()=>{await load();await loadHist();await loadDev()};
-function setSrc(){$('#src').textContent=demo?(net.db?'Nenhuma medição do '+DISP+' no banco. Se o ESP32 já está enviando, confira se o modo teste (OPCIONAL A do SQL) está ativo ou entre com login.':'Sem conexão com o banco.'):'Última leitura: '+fmt(rows[0].t)}
-function setDev(d){dev=d||null;if(dev){if(dev.ph_alvo!=null)alvo.ph=+dev.ph_alvo;if(dev.orp_alvo_mv!=null)alvo.orp=+dev.orp_alvo_mv;pumpOn=!!dev.auto_ligado}}
-async function loadDev(){
- if(!sb)return;
- const [d,e]=await Promise.all([sb.from(T_DEV).select('*').eq('id',DISP).maybeSingle(),sb.from(T_EST).select('*').eq('dispositivo_id',DISP)]);
- tbl.dev=!d.error;if(d.error)console.warn(d.error);else setDev(d.data);
- tbl.est=!e.error;if(e.error)console.warn(e.error);else est=e.data&&e.data.length?e.data:null;
- const s=JSON.stringify(est);if(s!==estSig){estSig=s;renderStock()}
- if(rows.length)renderAll();else{renderPump();renderConn()}
+function schedCounts(){clearTimeout(cntT);cntT=setTimeout(()=>loadCounts().then(renderCount),2000)}
+async function loadHist(){ // médias por hora dos últimos 30 dias (função historico do banco)
+ if(!sb)return;const r=await sb.rpc('historico',{p_dias:30,p_disp:DEV_ID});histT=Date.now();
+ if(!r.error&&Array.isArray(r.data))hist=r.data.map(x=>({t:new Date(x.hora),ph:num(x.ph)+(+cfg.calPh||0),orp:num(x.orp_mv)+(+cfg.calOrp||0),n:+x.leituras||1})).filter(x=>!isNaN(x.t)&&!isNaN(x.ph));
+ else{if(r.error)console.warn(r.error);hist=null}
 }
-
-/* ---- comandos para o ESP32 (tabela comandos) ---- */
-async function sendCmd(c,silent){
- if(!sb){if(!silent)toast('Sem conexão com o servidor.');return null}
- const {data,error}=await sb.from(T_CMD).insert({dispositivo_id:DISP,comando:c}).select('id').single();
- tbl.cmd=!error;
- if(error){console.warn(error);if(!silent)toast(/row-level|policy|permission/i.test(error.message)?'O banco recusou o comando "'+c+'". No modo teste só medir, parar e auto_off são liberados.':'Não consegui enviar o comando: '+error.message);return null}
- return data.id;
+async function loadDev(){if(!sb)return;const r=await sb.from(T_DEV).select('*').eq('id',DEV_ID).maybeSingle();tbl.dev=!r.error;if(r.data){dev=r.data;applyDev()}}
+function applyDev(){const a=+dev.orp_alvo_mv;if(a>=400&&a<=900)ORP_ALVO=a}
+// junta leituras novas (tempo real ou busca de reserva) sem duplicar
+function addRows(list){
+ const seen=new Set(rows.map(x=>x.id)),day=new Date().setHours(0,0,0,0),w7=Date.now()-7*864e5;
+ const n=list.map(norm).filter(x=>valid(x)&&!seen.has(x.id));if(!n.length)return false;
+ n.forEach(x=>{const c=new Date(x.ca);if(cnt.total!=null)cnt.total++;if(cnt.d7!=null&&c>=w7)cnt.d7++;if(cnt.hoje!=null&&c>=day)cnt.hoje++});
+ schedCounts(); // confirma com o banco logo depois
+ rows=n.concat(rows).sort((a,b)=>new Date(b.ca)-new Date(a.ca));
+ tbl.read=true;net.db=true;
+ if(Date.now()-histT>60000)loadHist().then(()=>{renderHist();renderAvg()});
+ renderAll();return true}
+async function fetchNew(){
+ if(!sb)return;if(tbl.read!==true)return load();
+ let q=sb.from(T_READ).select('*').order('created_at',{ascending:false}).limit(500);
+ if(rows[0]&&rows[0].ca)q=q.gt('created_at',rows[0].ca);
+ const r=await q;if(r.error){net.db=!/internet/.test(errMsg(r.error));net.err=errMsg(r.error);renderConn();return}
+ net.db=true;net.at=new Date();addRows(r.data)}
+async function loadMore(btn){
+ const last=rows[rows.length-1];if(!sb||!last)return;btn.disabled=true;
+ const r=await sb.from(T_READ).select(COLS).lt('created_at',last.ca).gte('created_at',new Date(Date.now()-30*864e5).toISOString()).order('created_at',{ascending:false}).limit(1000);
+ btn.disabled=false;if(r.error)return toast(errMsg(r.error));
+ if(r.data.length<1000)moreEnd=true;rows=rows.concat(r.data.map(norm).filter(valid));renderHist()}
+// tempo real: cada leitura que o ESP32 grava aparece na hora
+function startRT(){
+ if(!sb||rt)return;
+ rt=sb.channel('aquasense-app')
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:T_READ},p=>addRows([p.new]))
+  .on('postgres_changes',{event:'*',schema:'public',table:T_DEV},p=>{if(p.new&&p.new.id===DEV_ID){dev=p.new;applyDev();renderAll()}})
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:T_EVT},p=>{if(p.new&&p.new.dispositivo_id===DEV_ID){evts=[Object.assign(p.new,{_rx:Date.now()}),...evts].slice(0,20);renderPumpLive();renderSysPage()}})
+  .on('postgres_changes',{event:'*',schema:'public',table:T_CMD},p=>{const c=p.new;if(!c||c.dispositivo_id!==DEV_ID)return;cmds=[c,...cmds.filter(y=>y.id!==c.id)].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,12);renderSysPage()})
+  .subscribe(s=>{rtOk=s==='SUBSCRIBED';renderConn();renderSrc()});
 }
-// Espera o ESP32 pegar (a cada 10 s) e confirmar. Devolve confirmado, erro, expirado ou sem_resposta.
-async function waitCmd(id,ms=45000){
- const fim=Date.now()+ms;
- while(Date.now()<fim){await new Promise(r=>setTimeout(r,2500));
-  const {data,error}=await sb.from(T_CMD).select('status').eq('id',id).maybeSingle();
-  if(!error&&data&&['confirmado','erro','expirado'].includes(data.status))return data.status}
- return 'sem_resposta'}
 
 /* ---- render ---- */
-function meter(v,min,max,a,b){const p=x=>Math.min(100,Math.max(0,(x-min)/(max-min)*100));return `<div class="bar"><div class="z" style="left:${p(a)}%;width:${p(b)-p(a)}%"></div><div class="m" style="left:${p(v)}%"></div></div><div class="row sp mut" style="font-size:.8rem"><span>${min}</span><span>ideal ${a}–${b}</span><span>${max}</span></div>`}
+function meter(v,min,max,a,b){const p=x=>Math.min(100,Math.max(0,(x-min)/(max-min)*100));return `<div class="bar"><div class="z" style="left:${p(a)}%;width:${p(b)-p(a)}%"></div>${isNaN(v)?'':`<div class="m" style="left:${p(v)}%"></div>`}</div><div class="row sp mut" style="font-size:.8rem"><span>${min}</span><span>ideal ${a}–${b}</span><span>${max}</span></div>`}
+function renderSrc(){const r=rows[0];$('#src').textContent=r?'Última leitura: '+fmtL(r.t)+(rtOk?' · atualização em tempo real':' · atualizando a cada '+POLL_MS/1000+' s'):(tbl.read===false?net.err:'Aguardando a primeira medição do ESP32.')}
 function renderHome(){
- const r=rows[0];
+ const r=rows[0],L=orpLim();
  if(!r){
-  $('#banner').innerHTML=`<div class="strip s1">${dot(1)}<div><div class="mut" style="font-size:.85rem">Situação geral da piscina</div><h2>Sem medições</h2><p class="mut">Nenhuma leitura real recebida do ESP32 ainda.</p></div></div>`;
-  $('#cPh').innerHTML=`<div class="row sp"><h3>pH</h3></div><div class="big">—</div><p class="mut">Sem leitura</p>`;
-  $('#cCl').innerHTML=`<div class="row sp"><h3>Cloro</h3></div><div class="big">— <small style="font-size:1rem">mV</small></div><p class="mut">Sem leitura</p>`;
-  lastDiag='Sem medições.';return}
- const sp=phS(r.ph),sc=clS(r.cl),s=Math.max(sp,sc);
+  $('#banner').innerHTML=`<div class="strip s1">${dot(1)}<div><div class="mut" style="font-size:.85rem">Situação geral da piscina</div><h2>Aguardando medições</h2><p class="mut">${tbl.read===false?esc(net.err):'Nenhuma medição do ESP32 chegou ao banco ainda. Assim que a primeira chegar, ela aparece aqui na hora.'}</p></div></div>`;
+  $('#cPh').innerHTML=`<div class="row sp"><h3>pH</h3></div><div class="big">—</div><p class="mut">Sem leitura</p>${meter(NaN,6,9,7.2,7.6)}<p class="when">Nenhuma medição registrada</p>`;
+  $('#cOrp').innerHTML=`<div class="row sp"><h3>ORP</h3></div><div class="big">— <small style="font-size:1rem">mV</small></div><p class="mut">Sem leitura</p>${meter(NaN,400,900,L.b,L.c)}<p class="when">Nenhuma medição registrada</p>`;
+  lastDiag='Nenhuma medição recebida ainda.';renderSrc();return}
+ const sp=phS(r.ph),no=isNaN(r.orp),so=no?1:orS(r.orp),s=Math.max(sp,so);
  const msg=['Boa condição','Precisa de atenção','Precisa de manutenção'][s];
- const tp=tips(r);
- $('#banner').innerHTML=`<div class="strip s${s}">${dot(s)}<div><div class="mut" style="font-size:.85rem">Situação geral da piscina</div><h2>${msg}</h2><p class="mut">${tp.length?tp.join(' '):'pH e cloro dentro da faixa recomendada.'} Última leitura ${ago(r.t)}.</p></div></div>`;
- $('#cPh').innerHTML=`<div class="row sp"><h3>pH</h3>${dot(sp)}</div><div class="big">${r.ph.toFixed(2)}</div><p class="mut">${LBL[sp]}</p>${meter(r.ph,6,9,phLo(),phHi())}`;
- $('#cCl').innerHTML=`<div class="row sp"><h3>Cloro</h3>${dot(sc)}</div><div class="big">${r.cl.toFixed(0)} <small style="font-size:1rem">mV</small></div><p class="mut">${LBL[sc]}</p>${meter(r.cl,400,900,orLo(),orHi())}`;
- lastDiag=`pH ${r.ph.toFixed(1).replace('.',',')}, ${LBL[sp]}. Cloro, potencial de ${r.cl.toFixed(0)} milivolts, ${LBL[sc]}. ${msg}. ${tp.join(' ')}`;
+ const tp=tips(r),when=`<p class="when">Última medição: ${fmtL(r.t)}</p>`;
+ $('#banner').innerHTML=`<div class="strip s${s}">${dot(s)}<div><div class="mut" style="font-size:.85rem">Situação geral da piscina</div><h2>${msg}</h2><p class="mut">${tp.length?tp.join(' '):'pH e ORP dentro da faixa recomendada.'} Última leitura ${ago(r.t)}.</p></div></div>`;
+ $('#cPh').innerHTML=`<div class="row sp"><h3>pH</h3>${dot(sp)}</div><div class="big">${r.ph.toFixed(2)}</div><p class="mut">${LBL[sp]}</p>${meter(r.ph,6,9,7.2,7.6)}${when}`;
+ $('#cOrp').innerHTML=`<div class="row sp"><h3>ORP</h3>${dot(so)}</div><div class="big">${no?'—':r.orp.toFixed(0)} <small style="font-size:1rem">mV</small></div><p class="mut">${no?'Sem leitura':LBL[so]}</p>${meter(r.orp,400,900,L.b,L.c)}${when}`;
+ lastDiag=`pH ${r.ph.toFixed(1).replace('.',',')}, ${LBL[sp]}. ORP ${no?'sem leitura':r.orp.toFixed(0)+' milivolts, '+LBL[so]}. ${msg}. ${tp.join(' ')}`;
+ renderSrc();
 }
 let lastDiag='';
 function chart(d,k,lo,hi,b1,b2){
+ d=d.filter(r=>!isNaN(r[k]));
  if(d.length<2)return '<p class="mut">Sem leituras suficientes neste período.</p>';
  const W=600,H=210,L=34,B=26,t0=d[0].t,t1=d[d.length-1].t,X=t=>L+(t-t0)/(t1-t0||1)*(W-L-8),Y=v=>H-B-(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*(H-B-8);
- const st=Math.ceil(d.length/160),s=d.filter((_,i)=>i%st==0),pts=s.map(r=>X(r.t).toFixed(1)+','+Y(r[k]).toFixed(1));
+ const stp=Math.ceil(d.length/160),s=d.filter((_,i)=>i%stp==0),pts=s.map(r=>X(r.t).toFixed(1)+','+Y(r[k]).toFixed(1));
  const area=`M${X(s[0].t)},${H-B} L${pts.join(' L')} L${X(s[s.length-1].t)},${H-B}Z`;
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ${k=='ph'?'pH':'cloro (ORP)'}"><rect x="${L}" y="${Y(b2)}" width="${W-L-8}" height="${Y(b1)-Y(b2)}" fill="var(--ok)" opacity=".16"/><path d="${area}" fill="var(--aq)" opacity=".28"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--aq2)" stroke-width="2.5" stroke-linejoin="round"/><text x="2" y="${Y(hi)+10}">${hi}</text><text x="2" y="${Y(lo)}">${lo}</text><text x="${L}" y="${H-6}">${t0.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text><text x="${W-8}" y="${H-6}" text-anchor="end">${t1.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text></svg>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de ${k=='ph'?'pH':'ORP'}"><rect x="${L}" y="${Y(b2)}" width="${W-L-8}" height="${Y(b1)-Y(b2)}" fill="var(--ok)" opacity=".16"/><path d="${area}" fill="var(--aq)" opacity=".28"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--aq2)" stroke-width="2.5" stroke-linejoin="round"/><text x="2" y="${Y(hi)+10}">${hi}</text><text x="2" y="${Y(lo)}">${lo}</text><text x="${L}" y="${H-6}">${t0.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text><text x="${W-8}" y="${H-6}" text-anchor="end">${t1.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text></svg>`;
 }
-const inPer=a=>a.filter(r=>r.t>=Date.now()-period*864e5);
-const slice=()=>inPer(hist),sliceRaw=()=>inPer(histRaw);
+// série dos gráficos: médias por hora do banco; sem a função, usa as leituras carregadas
+function series(days){const from=Date.now()-days*864e5;
+ if(hist)return hist.filter(x=>x.t>=from);
+ return rows.filter(r=>r.t>=from).map(r=>({t:r.t,ph:r.ph,orp:r.orp,n:1})).reverse()}
 function renderHist(){
- const d=slice(),asc=[...d].reverse(),lst=sliceRaw(),LIM=1000;
- $('#chPh').innerHTML=chart(asc,'ph',6,9,phLo(),phHi());$('#chCl').innerHTML=chart(asc,'cl',400,900,orLo(),orHi());
- // Lista: cada medicao real do periodo, da mais nova para a mais antiga.
- const vazio=rows.length?'Sem leituras nos últimos '+period+' dias. Última medição em '+fmt(rows[0].t)+'.':'Sem leituras.';
- $('#list').innerHTML='<div class="li h"><span>Data e hora</span><span>pH</span><span>Cloro</span><span></span></div>'+lst.slice(0,LIM).map(r=>`<div class="li"><span>${fmt(r.t)}</span><span>${r.ph.toFixed(2)}</span><span>${r.cl.toFixed(0)}</span>${dot(Math.max(phS(r.ph),clS(r.cl)))}</div>`).join('')+(lst.length?(lst.length>LIM?'<p class="mut" style="padding:1rem">Mostrando as '+LIM+' mais recentes de '+lst.length+'. Use Baixar para ver todas.</p>':''):'<p class="mut" style="padding:1rem">'+vazio+'</p>');
+ const s=series(period),L=orpLim();
+ $('#chPh').innerHTML=chart(s,'ph',6,9,7.2,7.6);$('#chOrp').innerHTML=chart(s,'orp',400,900,L.b,L.c);
+ const from=Date.now()-period*864e5,d=rows.filter(r=>r.t>=from);
+ const more=!moreEnd&&rows.length&&rows[rows.length-1].t>=from&&(cnt.total==null||rows.length<cnt.total);
+ $('#list').innerHTML=d.length?'<div class="li h"><span>Data e hora</span><span>pH</span><span>ORP (mV)</span><span></span></div>'+d.map(r=>`<div class="li"><span>${fmt(r.t)}</span><span>${r.ph.toFixed(2)}</span><span>${isNaN(r.orp)?'—':r.orp.toFixed(0)}</span>${dot(st(r))}</div>`).join('')+(more?'<div style="padding:.8rem 0;text-align:center"><button class="btn alt sm" id="more">Carregar mais medições</button></div>':'')
+  :`<p class="mut" style="padding:1rem">${tbl.read===false?esc(net.err):'Nenhuma medição nos últimos '+period+' dias.'}</p>`;
  $('#d15').setAttribute('aria-pressed',period==15);$('#d30').setAttribute('aria-pressed',period==30);
 }
-function csv(){
- const d=sliceRaw();if(!d.length)return toast('Não há medições neste período.');
- const out=['data_hora;ph;orp_mv;status',...d.map(r=>[fmt(r.t),r.ph.toFixed(2).replace('.',','),r.cl.toFixed(0),LBL[Math.max(phS(r.ph),clS(r.cl))]].join(';'))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv;charset=utf-8'}));a.download=`aquasense-${period}dias.csv`;a.click();toast(d.length+' medições baixadas.');
-}
-// Botao "Bomba" = dosagem automatica do ESP32 (auto_ligado). Liga com auto_on e desliga com auto_off.
-function renderPump(){const p=isPaused(),b=dev&&dev.bomba_ativa&&dev.bomba_ativa!='nenhuma';
- $('#pump').setAttribute('aria-pressed',pumpOn);$('#pump').disabled=p||cmdBusy;
- $('#pumpTxt').textContent=p?'Indisponível: sistema pausado':cmdBusy?'Aguardando o ESP32...':b?'Dosando '+BNOME[dev.bomba_ativa]:pumpOn?'Dosagem automática ligada'+(dev&&dev.motivo?' ('+dev.motivo+')':''):'Dosagem automática desligada'}
-async function togglePump(){
- if(isPaused())return toast('Sistema pausado. Reative para usar a bomba.');
- if(cmdBusy)return toast('Aguarde a resposta do comando anterior.');
- const c=pumpOn?'auto_off':'auto_on';
- cmdBusy=true;renderPump();
- const id=await sendCmd(c);
- if(id){toast('Comando enviado. Aguardando o ESP32...');const s=await waitCmd(id);
-  if(s=='confirmado'){pumpOn=c=='auto_on';toast(pumpOn?'Dosagem automática ligada.':'Dosagem automática desligada.');setTimeout(loadDev,2000)}
-  else toast(s=='erro'?(c=='auto_on'?'O ESP32 recusou. Para ligar pelo app, use PERMITIR_COMANDOS_REMOTOS 1 no firmware.':'O ESP32 recusou o comando.'):s=='expirado'?'O comando expirou: o ESP32 não buscou em 5 min.':'O ESP32 ainda não respondeu. Confira se ele está ligado e no Wi-Fi.')}
- cmdBusy=false;renderPump()}
-// Estoque: tabela estoque (as doses descontam sozinhas). Sem banco, usa o aparelho.
-const STK=[['Cloro',80,'cloro'],['Redutor de pH',60,'ph_menos'],['Algicida',45,'algicida']];
-const stkRow=i=>est&&est.find(x=>x.produto==STK[i][2]);
-const stkLow=i=>{const e=stkRow(i);return e&&e.alerta_pct!=null?+e.alerta_pct:20};
-const stkName=i=>{const e=stkRow(i);return e&&e.nome?e.nome:STK[i][0]};
-function stockVals(){const l=ls.g('stock',STK.map(x=>x[1]));return STK.map((x,i)=>{const e=stkRow(i);return e?Math.round(+e.nivel_pct):l[i]})}
-function renderStock(){const v=stockVals();$('#stock').innerHTML=STK.map((x,i)=>`<div class="prod"><div class="row sp"><span>${esc(stkName(i))}</span><b>${v[i]}%</b></div><div class="lvl ${v[i]<stkLow(i)?'low':''}"><i style="width:${v[i]}%"></i></div><input type="range" min="0" max="100" value="${v[i]}" data-i="${i}" aria-label="Quantidade de ${esc(stkName(i))}"></div>`).join('');
- $$('#stock input').forEach(e=>e.onchange=async()=>{const i=+e.dataset.i,p=+e.value,r=stkRow(i),a=ls.g('stock',STK.map(x=>x[1]));a[i]=p;ls.s('stock',a);
-  if(r&&sb){const q=Math.round(p*r.capacidade_ml/10)/10;const {data,error}=await sb.from(T_EST).update({quantidade_ml:q}).eq('dispositivo_id',DISP).eq('produto',r.produto).select('produto');
-   if(error||!data||!data.length){console.warn(error);toast('O banco não aceitou a alteração. Salvo só neste aparelho.')}else{r.quantidade_ml=q;r.nivel_pct=Math.round(q*1000/r.capacidade_ml)/10;estSig=JSON.stringify(est)}}
-  renderStock();renderDiag();if(p<stkLow(i))toast(stkName(i)+' está acabando.')})}
+$('#list').onclick=e=>{const b=e.target.closest('#more');if(b)loadMore(b)};
+function toCsv(d){return ['data_hora;ph;orp_mv;status',...d.map(r=>[r.t.toLocaleString('pt-BR'),r.ph.toFixed(2).replace('.',','),isNaN(r.orp)?'':r.orp.toFixed(0),LBL[st(r)]].join(';'))].join('\r\n')}
+async function exportCsv(days,name,btn){
+ if(btn)btn.disabled=true;let d=null;
+ if(sb){let all=[],from=0,err=false;
+  for(;;){let q=sb.from(T_READ).select(COLS);if(days)q=q.gte('created_at',new Date(Date.now()-days*864e5).toISOString());
+   const r=await q.order('created_at',{ascending:false}).range(from,from+999);
+   if(r.error){err=true;break}all=all.concat(r.data);if(r.data.length<1000||from>=200000)break;from+=1000}
+  if(!err)d=all.map(norm).filter(valid)}
+ if(!d)d=rows.filter(r=>!days||r.t>=Date.now()-days*864e5);
+ if(btn)btn.disabled=false;
+ if(!d.length)return toast('Não há medições nesse período.');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+toCsv(d)],{type:'text/csv;charset=utf-8'}));a.download=`aquasense-${name}.csv`;a.click();toast(d.length+' medições exportadas.')}
+
+/* ---- controle do ESP32 (tabela comandos; o ESP32 busca a cada 10 s e confirma) ---- */
+// precisa do supabase_v25_controle.sql rodado no banco e do firmware 2.5 no ESP32
+const BNOME={nenhuma:'nenhuma',ph_menos:'pH−',ph_mais:'pH+',cloro:'Cloro'};
+const maquete=()=>!dev||dev.modo!=='piscina';
+const LIM={seg:()=>maquete()?30:120,volMin:()=>maquete()?0.5:1000,volMax:()=>maquete()?50:100000};
+let cmdBusy=0;
+function renderPump(){
+ const p=isPaused(),d=dev||{},auto=!!d.auto_ligado,ativa=d.bomba_ativa&&d.bomba_ativa!=='nenhuma';
+ $('#ctlInfo').innerHTML=dev
+  ?`Automático: <b>${auto?'ligado':'desligado'}</b> · Agora: <b>${esc(ativa?'dosando '+BNOME[d.bomba_ativa]:(d.motivo||'—'))}</b><br><span class="mut">Usado em 24 h: pH− ${(+d.ph_menos_ml_24h||0).toFixed(1).replace('.',',')} ml · cloro ${(+d.cloro_ml_24h||0).toFixed(1).replace('.',',')} ml${d.volume_l?' · reservatório '+String(+d.volume_l).replace('.',',')+' L':''}</span>`
+  :'Aguardando o estado do ESP32.';
+ $('#swEspAuto').setAttribute('aria-pressed',auto);
+ const put=(id,v)=>{const e=$(id);if(v!=null&&document.activeElement!==e&&!e.dataset.dirty)e.value=+v};
+ put('#ajPh',d.ph_alvo);put('#ajOrp',d.orp_alvo_mv);put('#ajVol',d.volume_l);
+ $('#dsS').max=LIM.seg();$('#ajVol').min=LIM.volMin();$('#ajVol').max=LIM.volMax();$('#ajVol').step=maquete()?0.1:100;
+ ['#swEspAuto','#dsGo','#ajGo'].forEach(s=>$(s).disabled=p||cmdBusy>0);
+ renderMl();renderPumpLive()}
+// bomba ligada agora: estado enviado pelo ESP32 (dispositivos.bomba_ativa) ou dose que acabou de começar
+// (eventos_dosagem chega no início da dose com a duração; serve até para doses curtas de 0,5 s)
+function pumpNow(){
+ const now=Date.now(),e=evts.find(x=>x.evento==='dose'||x.evento==='manual');let a=null;
+ if(e&&+e.duracao_ms>0){const t=e._rx||new Date(e.created_at).getTime(),ms=+e.duracao_ms;
+  if(now>=t-2000&&now<t+ms)a={b:e.bomba,ini:t,ms,tipo:e.evento,ml:+e.volume_ml||ms/1000*VAZAO_ML_S}}
+ const d=dev||{},ativa=d.bomba_ativa&&d.bomba_ativa!=='nenhuma'&&espState().s!==2;
+ if(ativa&&(!a||a.b!==d.bomba_ativa))a={b:d.bomba_ativa};
+ return a}
+let plWas=null;
+function renderPumpLive(){
+ const el=$('#pumpLive');if(!el)return;const a=pumpNow(),nome=b=>BNOME[b]||b;
+ const chips=['ph_menos','cloro'].map(b=>`<span class="pchip ${a&&a.b===b?'on':''}">${nome(b)}: ${a&&a.b===b?'ligada':'desligada'}</span>`).join('');
+ if(a){
+  let prog='';
+  if(a.ms){const p=Math.min(1,Math.max(0,(Date.now()-a.ini)/a.ms));
+   prog=`<div class="lvl"><i style="width:${(p*100).toFixed(0)}%"></i></div><span class="mut" style="font-size:.85rem">${dec(Math.min(a.ms,p*a.ms)/1000,1)} s de ${dec(a.ms/1000,1)} s · ≈ ${dec(a.ml,1)} ml</span>`}
+  el.className='plive on';
+  el.innerHTML=`<div class="row sp"><div class="row"><span class="pdot"></span><b>Bomba de ${nome(a.b)} ligada</b>${a.tipo?`<span class="mut" style="font-size:.85rem">· ${a.tipo==='manual'?'dose manual':'dose automática'}</span>`:''}</div><button class="btn sm bad" id="plStop" style="min-height:34px">Parar bomba</button></div>${prog}<div class="pchips">${chips}</div>`;
+  $('#plStop').onclick=()=>cmd('parar_bomba',null,'Parar bomba');
+  if(plWas!==a.b)toast(`Bomba de ${nome(a.b)} ligada.`);
+ }else{
+  const e=evts.find(x=>x.evento==='dose'||x.evento==='manual');
+  el.className='plive';
+  el.innerHTML=`<div class="row"><span class="pdot"></span><b>Nenhuma bomba ligada</b></div><div class="pchips">${chips}</div>${e?`<span class="mut" style="font-size:.85rem">Última dose: ${nome(e.bomba)} ${ago(new Date(e._rx||e.created_at))} (${dec(+e.volume_ml||0,1)} ml, ${e.evento==='manual'?'manual':'automática'})</span>`:''}`;
+ }
+ plWas=a?a.b:null}
+setInterval(()=>{if(user&&(plWas||pumpNow()))renderPumpLive()},250); // anima a barra enquanto a bomba está ligada
+function renderMl(){const s=parseFloat($('#dsS').value);$('#dsMl').textContent=isNaN(s)?'':`≈ ${(s*VAZAO_ML_S).toFixed(1).replace('.',',')} ml de produto`}
+// grava o comando e acompanha até o ESP32 confirmar (ou recusar)
+async function cmd(comando,valor,nome){
+ if(!sb){toast('Sem conexão com o servidor.');return false}
+ const row={dispositivo_id:DEV_ID,comando};if(valor!=null)row.valor=valor;
+ let r=await sb.from(T_CMD).insert(row).select('id').single();
+ const chk=r.error&&/violates check|comando/i.test(r.error.message);
+ if(r.error&&!chk)r=await sb.from(T_CMD).insert(row);   // sem permissão de leitura: envia sem acompanhar
+ if(r.error){const m=chk?'O banco não conhece este comando. Rode o supabase_v25_controle.sql.':errMsg(r.error);say(nome+': não enviado. '+m);toast(m);return false}
+ const es=espState();
+ say(nome+': enviado. O ESP32 confere a cada 10 s'+(es.s==2?' (ele está sem sinal: o comando expira em 5 min).':'…'));
+ if(!r.data)return true;
+ const id=r.data.id,t0=Date.now();
+ while(Date.now()-t0<60000){
+  await new Promise(ok=>setTimeout(ok,3000));
+  const q=await sb.from(T_CMD).select('status').eq('id',id).maybeSingle();if(q.error||!q.data)break;
+  const s=q.data.status;
+  if(s==='confirmado'){say(nome+': feito pelo ESP32.');toast(nome+': feito.');loadDev().then(renderAll);return true}
+  if(s==='erro'){say(nome+': recusado pelo ESP32 (valor fora da faixa, bomba não instalada, calibrando ou outra dose em andamento).');toast(nome+': recusado pelo ESP32.');return false}
+  if(s==='expirado'){say(nome+': o ESP32 não buscou o comando em 5 min. Ele está ligado e no Wi-Fi?');return false}}
+ say(nome+': ainda esperando o ESP32. Confira se ele está ligado e no Wi-Fi.');return false}
+async function busy(fn){cmdBusy++;renderPump();try{return await fn()}finally{cmdBusy--;renderPump()}}
+$('#swEspAuto').onclick=()=>{const on=!(dev&&dev.auto_ligado);busy(()=>cmd(on?'auto_on':'auto_off',null,on?'Ligar dosagem automática':'Desligar dosagem automática'))};
+$('#dsS').oninput=renderMl;
+$('#dsGo').onclick=()=>{const s=parseFloat($('#dsS').value),b=$('#dsB').value,mx=LIM.seg();
+ if(isNaN(s)||s<0.5||s>mx)return toast(`Escolha um tempo entre 0,5 e ${mx} s.`);
+ busy(()=>cmd('dose_'+b,s,`Dose de ${BNOME[b]} por ${String(s).replace('.',',')} s`))};
+$('#stopAll').onclick=()=>cmd('parar',null,'Parar tudo');   // emergência: nunca fica bloqueado
+['#ajPh','#ajOrp','#ajVol'].forEach(s=>$(s).addEventListener('input',()=>$(s).dataset.dirty=1));
+$('#ajGo').onclick=()=>{
+ const ph=parseFloat($('#ajPh').value),orp=parseFloat($('#ajOrp').value),vol=parseFloat($('#ajVol').value),d=dev||{},L=[];
+ if(isNaN(ph)||ph<7.2||ph>7.6)return toast('pH alvo: entre 7,2 e 7,6.');
+ if(isNaN(orp)||orp<550||orp>750)return toast('ORP alvo: entre 550 e 750 mV.');
+ if(isNaN(vol)||vol<LIM.volMin()||vol>LIM.volMax())return toast(`Volume: entre ${LIM.volMin()} e ${LIM.volMax()} litros.`);
+ if(!(Math.abs(ph-(+d.ph_alvo))<0.001))L.push(['ph_alvo',ph,'pH alvo '+ph.toFixed(1).replace('.',',')]);
+ if(!(Math.abs(orp-(+d.orp_alvo_mv))<0.5))L.push(['orp_alvo',orp,'ORP alvo '+orp+' mV']);
+ if(!(Math.abs(vol-(+d.volume_l))<0.05))L.push(['volume',vol,'Volume '+String(vol).replace('.',',')+' L']);
+ if(!L.length)return toast('Nada mudou.');
+ busy(async()=>{await Promise.all(L.map(x=>cmd(...x)));['#ajPh','#ajOrp','#ajVol'].forEach(s=>delete $(s).dataset.dirty)})};
 
 /* ---- novos recursos ---- */
 const pad=n=>String(n).padStart(2,'0'),ld=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'agora':m<60?'há '+m+' min':m<1440?'há '+Math.round(m/60)+' h':'há '+Math.round(m/1440)+' dia(s)'};
-const avgW=(a,k)=>{let s=0,n=0;a.forEach(r=>{s+=r[k]*r.n;n+=r.n});return n?s/n:NaN};
-function renderAll(){renderHome();renderHist();renderAvg();renderCount();renderNext();renderSys();renderPump();renderDiag();renderConn();renderCal();renderDanger();checkNotify()}
+function renderAll(){renderHome();renderHist();renderAvg();renderCount();renderNext();renderSys();renderPump();renderDiag();renderConn();renderCal();renderDanger();renderSysPage();checkNotify()}
 
-function dangerReasons(r){const o=[];
+function dangerReasons(r){const o=[],L=orpLim();
  if(r.ph<6.8)o.push(`pH muito baixo (${r.ph.toFixed(2)}): água ácida, irrita pele e olhos e corrói equipamentos.`);
  if(r.ph>8)o.push(`pH muito alto (${r.ph.toFixed(2)}): o cloro perde efeito e a água pode irritar.`);
- if(r.cl<alvo.orp-100)o.push(`Cloro muito baixo (ORP ${r.cl.toFixed(0)} mV): a água não está desinfetada.`);
- if(r.cl>900)o.push(`Cloro muito alto (ORP ${r.cl.toFixed(0)} mV): risco de irritação em pele, olhos e vias respiratórias.`);return o}
+ if(r.orp<L.a)o.push(`ORP muito baixo (${r.orp.toFixed(0)} mV): a água não está desinfetada.`);
+ if(r.orp>L.d)o.push(`ORP muito alto (${r.orp.toFixed(0)} mV): excesso de sanitizante, risco de irritação em pele, olhos e vias respiratórias.`);return o}
 function renderDanger(){
- const r=rows[0],bad=!demo&&r&&Math.max(phS(r.ph),clS(r.cl))==2,box=$('#danger');
+ const r=rows[0],bad=r&&st(r)==2,box=$('#danger');
  if(!bad){box.hidden=true;lastDanger=false;return}
  const d=dangerReasons(r);
  box.innerHTML=`<b class="ex" style="background:#fff;color:var(--dng)" aria-hidden="true">!</b><div><b>Piscina perigosa para uso. Não entre na água.</b><br>${d.join('<br>')}</div>`;box.hidden=false;
@@ -513,17 +632,6 @@ function nextMeas(){
  if(cfg.auto&&cfg.inicio){const dias=Math.max(1,+cfg.dias||1),d=new Date(cfg.inicio+'T'+cfg.hora+':00');
   if(!isNaN(d)){if(d<=now){const n=Math.ceil((now-d)/(dias*864e5));d.setDate(d.getDate()+n*dias)}while(d<=now)d.setDate(d.getDate()+dias);c.push([d,'automática'])}}
  c.sort((a,b)=>a[0]-b[0]);return c[0]||null}
-// Horarios agendados que acabaram de chegar (ultimos 5 min, o prazo do comando no banco).
-function dueTimes(){const now=Date.now(),win=5*6e4,o=[];
- cfg.agenda.forEach(x=>{const t=new Date(x).getTime();if(t<=now&&t>now-win)o.push(new Date(t).toISOString())});
- if(cfg.auto&&cfg.inicio){const dias=Math.max(1,+cfg.dias||1),d=new Date(cfg.inicio+'T'+cfg.hora+':00');
-  if(!isNaN(d)&&d<=now){d.setDate(d.getDate()+Math.floor((now-d)/(dias*864e5))*dias);while(d>now)d.setDate(d.getDate()-dias);if(d>now-win)o.push(d.toISOString())}}
- return o}
-// Na hora agendada o app pede uma medicao ao ESP32 (comando "medir"). Funciona com o app aberto.
-async function checkAgenda(){
- if(isPaused()||!sb)return;
- const sent=ls.g('medSent',[]);
- for(const k of dueTimes()){if(sent.includes(k))continue;sent.push(k);ls.s('medSent',sent.slice(-50));if(await sendCmd('medir',true))toast('Medição agendada enviada ao ESP32.')}}
 function renderNext(){
  const n=nextMeas();
  $('#nmInfo').textContent=isPaused()?'Sistema pausado. Nenhuma medição será feita até reativar.':n?`Próxima medição (${n[1]}): ${fmt(n[0])}`:'Nenhuma medição agendada.';
@@ -535,19 +643,20 @@ function renderSys(){
  $('#psInfo').textContent=p?(cfg.pausaAte?'Pausado até '+fmt(new Date(cfg.pausaAte)):'Pausado até você reativar'):'Sistema ativo';
  $('#psLbl').hidden=p;$('#psBtn').textContent=p?'Reativar sistema':'Pausar sistema'}
 function fillCfg(){
- $('#auD').value=cfg.dias;$('#auH').value=cfg.hora;$('#cPhO').value=cfg.calPh;$('#cClO').value=cfg.calCl;$('#calAD').value=cfg.calAutoDias;renderNext();renderCal();renderSys()}
+ $('#auD').value=cfg.dias;$('#auH').value=cfg.hora;$('#cPhO').value=cfg.calPh;$('#cOrpO').value=cfg.calOrp;$('#calAD').value=cfg.calAutoDias;renderNext();renderCal();renderSys()}
 async function loadCfg(){
  cfg=Object.assign({},CFG0,ls.g('cfg',{}));
  if(sb){const r=await sb.from(T_CFG).select('*').eq('id','principal').maybeSingle();tbl.cfg=!r.error;
-  if(r.data){const d=r.data,b=cfg;cfg={prox:d.proxima_medicao||null,agenda:Array.isArray(d.agenda)?d.agenda:b.agenda,auto:!!d.auto_ativa,dias:d.auto_dias||1,hora:(d.auto_hora||'08:00').slice(0,5),inicio:d.auto_inicio||null,calPh:+d.cal_ph||0,calCl:+d.cal_cl||0,calEm:d.cal_em||null,calAuto:d.cal_auto!==undefined?!!d.cal_auto:b.calAuto,calAutoDias:d.cal_auto_dias||b.calAutoDias,pausado:d.pausado!==undefined?!!d.pausado:b.pausado,pausaAte:d.pausado!==undefined?(d.pausa_ate||null):b.pausaAte};
+  if(r.data){const d=r.data,b=cfg;cfg={prox:d.proxima_medicao||null,agenda:Array.isArray(d.agenda)?d.agenda:b.agenda,auto:!!d.auto_ativa,dias:d.auto_dias||1,hora:(d.auto_hora||'08:00').slice(0,5),inicio:d.auto_inicio||null,calPh:+d.cal_ph||0,calOrp:+d.cal_cl||0,calEm:d.cal_em||null,calAuto:d.cal_auto!==undefined?!!d.cal_auto:b.calAuto,calAutoDias:d.cal_auto_dias||b.calAutoDias,pausado:d.pausado!==undefined?!!d.pausado:b.pausado,pausaAte:d.pausado!==undefined?(d.pausa_ate||null):b.pausaAte};
    if(!cfg.agenda.length&&cfg.prox&&d.agenda===undefined)cfg.agenda=[cfg.prox]}}
  if(!Array.isArray(cfg.agenda))cfg.agenda=[];
  fillCfg()}
 async function saveCfg(okMsg){
  const now=new Date(),f=cfg.agenda.map(x=>new Date(x)).filter(d=>d>now).sort((a,b)=>a-b);cfg.prox=f[0]?f[0].toISOString():null;
- ls.s('cfg',cfg);let ok=false;
- if(sb){const {error}=await sb.from(T_CFG).upsert({id:'principal',proxima_medicao:cfg.prox,agenda:cfg.agenda,auto_ativa:!!cfg.auto,auto_dias:cfg.dias,auto_hora:cfg.hora,auto_inicio:cfg.inicio,cal_ph:cfg.calPh,cal_cl:cfg.calCl,cal_em:cfg.calEm,cal_auto:!!cfg.calAuto,cal_auto_dias:cfg.calAutoDias,pausado:!!cfg.pausado,pausa_ate:cfg.pausaAte,atualizado_em:new Date().toISOString()});tbl.cfg=!error;ok=!error;if(error)console.warn(error)}
- toast(ok?okMsg:okMsg+' Salvo só neste aparelho. Rode o supabase_setup.sql no Supabase.');
+ ls.s('cfg',cfg);let ok=false,err=null;
+ // cal_cl guarda o ajuste do ORP (em mV); o nome da coluna veio da versão antiga
+ if(sb){const {error}=await sb.from(T_CFG).upsert({id:'principal',proxima_medicao:cfg.prox,agenda:cfg.agenda,auto_ativa:!!cfg.auto,auto_dias:cfg.dias,auto_hora:cfg.hora,auto_inicio:cfg.inicio,cal_ph:cfg.calPh,cal_cl:cfg.calOrp,cal_em:cfg.calEm,cal_auto:!!cfg.calAuto,cal_auto_dias:cfg.calAutoDias,pausado:!!cfg.pausado,pausa_ate:cfg.pausaAte,atualizado_em:new Date().toISOString()});tbl.cfg=!error;ok=!error;err=error;if(error)console.warn(error)}
+ toast(ok?okMsg:okMsg+' Salvo só neste aparelho. '+errMsg(err));
  renderNext();renderDiag();renderCal();renderSys();renderConn();return ok}
 function applyAuto(){
  const d=parseInt($('#auD').value,10);cfg.dias=isNaN(d)?1:Math.min(30,Math.max(1,d));$('#auD').value=cfg.dias;
@@ -559,117 +668,172 @@ $('#nmSave').onclick=async()=>{const d=$('#nmD').value,t=$('#nmT').value;if(!d||
 $('#agList').onclick=async e=>{const b=e.target.closest('[data-ag]');if(!b)return;cfg.agenda=cfg.agenda.filter(x=>x!==b.dataset.ag);await saveCfg('Medição removida.')};
 $('#swAuto').onclick=async()=>{cfg.auto=!cfg.auto;applyAuto();renderNext();await saveCfg(cfg.auto?'Medição automática ativada.':'Medição automática desativada.')};
 $('#auSave').onclick=async()=>{applyAuto();await saveCfg('Medição automática salva.')};
-// Pausar = desligar a dosagem automatica no ESP32 (auto_off) e parar os agendamentos.
 $('#psBtn').onclick=async()=>{
- if(isPaused()){cfg.pausado=false;cfg.pausaAte=null;renderSys();await saveCfg('Sistema reativado.')}
- else{const h=+$('#psSel').value;if(pumpOn&&await sendCmd('auto_off',true))pumpOn=false;cfg.pausado=true;cfg.pausaAte=h?new Date(Date.now()+h*36e5).toISOString():null;renderSys();await saveCfg('Sistema pausado.')}
+ if(isPaused()){cfg.pausado=false;cfg.pausaAte=null;renderSys();await saveCfg('Sistema reativado. Ligue a dosagem automática no card do ESP32, se quiser.')}
+ else{const h=+$('#psSel').value;cmd('parar',null,'Pausa: parar bombas e automático');cfg.pausado=true;cfg.pausaAte=h?new Date(Date.now()+h*36e5).toISOString():null;renderSys();await saveCfg('Sistema pausado.')}
  renderAll()};
 
+/* ---- página Sistema: tudo o que o ESP32 informa ao banco ---- */
+const T_EVT='eventos_dosagem';
+let evts=[],cmds=[];
+async function loadEvts(){if(!sb)return;const r=await sb.from(T_EVT).select('*').eq('dispositivo_id',DEV_ID).order('created_at',{ascending:false}).limit(20);tbl.evt=!r.error;if(!r.error)evts=r.data}
+async function loadCmds(){if(!sb)return;const r=await sb.from(T_CMD).select('*').eq('dispositivo_id',DEV_ID).order('created_at',{ascending:false}).limit(12);tbl.cmd=!r.error;if(!r.error)cmds=r.data}
+const say=t=>['#cmdSt','#sysCmdSt'].forEach(s=>{const e=$(s);if(e)e.textContent=t});
+const dec=(v,n)=>(+v).toFixed(n).replace('.',',');
+const dur=s=>{s=Math.max(0,Math.round(s));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d} d ${h} h`:h?`${h} h ${m} min`:m?`${m} min`:`${s} s`};
+const ln=(l,v,s)=>`<div class="ln"><span class="mut">${l}</span><span>${s==null?'':dot(s)+' '}<b>${v}</b></span></div>`;
+const note=t=>`<p class="mut" style="font-size:.85rem;margin-top:.6rem">${t}</p>`;
+const TEND={estavel:'estável',subindo:'subindo ↑',caindo:'caindo ↓'};
+const EVN={dose:'Dose automática',manual:'Dose manual',timer_excedido:'Alarme: bomba passou do tempo',fluxo_perdido:'Alarme: fluxo de água perdido',trava_sem_resposta:'Bomba travada: a água não respondeu',destravado:'Bombas destravadas'};
+const CMDN={medir:'Medir agora',parar:'Parar tudo',parar_bomba:'Parar bomba',auto_on:'Ligar automático',auto_off:'Desligar automático',destravar:'Destravar bombas',calibrar_ph:'Calibrar pH',calibrar_orp:'Calibrar ORP',reset:'Reset de fábrica',dose_ph_menos:'Dose pH−',dose_ph_mais:'Dose pH+',dose_cloro:'Dose cloro',ph_alvo:'pH alvo',orp_alvo:'ORP alvo',volume:'Volume',pulso:'Pulso manual'};
+const CMDU={dose_ph_menos:' s',dose_ph_mais:' s',dose_cloro:' s',orp_alvo:' mV',volume:' L',pulso:' s'};
+const CMDS={pendente:[1,'na fila'],enviado:[1,'ESP32 recebeu'],confirmado:[0,'feito'],erro:[2,'recusado'],expirado:[2,'expirou']};
+function renderSysPage(){
+ if(!$('#sEsp'))return;
+ const d=dev||{},r=rows[0],x=r&&r.x?r.x:{},mq=maquete(),es=espState();
+ // estado do aparelho
+ const nv={normal:0,atencao:1,critico:2},ult=r?new Date(r.ca):null;
+ const up=x.uptime_s!=null&&ult?(+x.uptime_s)+(es.s===0?(Date.now()-ult)/1000:0):null;
+ const rein=d.motivo_reinicio||'—',reinS=/queda|travamento|erro/i.test(rein)?1:d.motivo_reinicio?0:null;
+ $('#sEsp').innerHTML=ln('Conexão',es.lbl,es.s)+ln('Último contato',ult||d.visto_em?fmtL(new Date(Math.max(ult||0,d.visto_em?new Date(d.visto_em):0))):'—')
+  +ln('Firmware',d.fw?esc(d.fw):'—')+ln('Modo',d.modo?(mq?'maquete (teste)':'piscina'):'—')
+  +ln('Ligado há',up!=null?dur(up)+(es.s===0?'':' (na última leitura)'):'—')
+  +ln('Último reinício',esc(rein),reinS)
+  +ln('Diagnóstico do ESP32',x.diagnostico?esc(x.diagnostico):'—',x.nivel in nv?nv[x.nivel]:null)
+  +ln('Fluxo de água',mq?'sem sensor na maquete':d.fluxo_ok==null?'—':d.fluxo_ok?'circulando':'sem fluxo',mq||d.fluxo_ok==null?null:d.fluxo_ok?0:2)
+  +(/queda de tens/i.test(rein)?note('Reinício por queda de tensão costuma ser fonte fraca ou bomba ligada na mesma alimentação do ESP32.'):'');
+ // sensores
+ if(r){const sp=phS(r.ph),no=isNaN(r.orp),so=no?1:orS(r.orp),cf=x.confianca!=null?+x.confianca:null,
+   tph=d.tensao_ph_v!=null?+d.tensao_ph_v:null,tor=d.tensao_orp_v!=null?+d.tensao_orp_v:null,b=v=>v==null?null:v?0:2;
+  $('#sSen').innerHTML=ln('pH',`${dec(r.ph,2)} · ${LBL[sp]}`,sp)+ln('Tendência do pH',TEND[x.tendencia_ph]||'—')
+   +ln('ORP',no?'sem leitura':`${r.orp.toFixed(0)} mV · ${LBL[so]}`,so)+ln('Tendência do ORP',TEND[x.tendencia_orp]||'—')
+   +ln('Confiança da leitura',cf==null?'—':cf+'%',cf==null?null:cf>=75?0:cf>=40?1:2)
+   +(cf==null?'':`<div class="lvl ${cf<75?'low':''}" style="margin:.2rem 0 .4rem"><i style="width:${Math.min(100,cf)}%"></i></div>`)
+   +ln('Tensão do pH no ESP32',tph==null?'—':dec(tph,3)+' V',tph==null?null:tph>=0.15&&tph<=2.45?0:1)
+   +ln('Tensão do ORP no ADS1115',tor==null?'—':dec(tor,3)+' V',tor==null?null:Math.abs(tor)<2?0:2)
+   +ln('Sonda de pH',x.diag_ph_ok==null?'—':x.diag_ph_ok?'ok':'suspeita',b(x.diag_ph_ok))
+   +ln('Sonda de ORP',x.diag_orp_ok==null?'—':x.diag_orp_ok?'ok':'suspeita',b(x.diag_orp_ok))
+   +ln('Curva de calibração do pH',x.diag_cal_ok==null?'—':x.diag_cal_ok?'ok':'rever',b(x.diag_cal_ok))
+   +note(`Medido em ${fmtL(r.t)}. Abaixo de 75% de confiança o ESP32 não dosa. O pH fica preciso entre 0,15 e 2,45 V; o ORP satura em 2 V.`)}
+ else $('#sSen').innerHTML=note(tbl.read===false?esc(net.err):'Nenhuma medição recebida ainda.');
+ // bombas
+ const lim=mq?null:600*VAZAO_ML_S,ativa=d.bomba_ativa&&d.bomba_ativa!=='nenhuma';
+ const bomba=(k,nome)=>{const ml=+d[k+'_ml_24h']||0,tr=!!d[k+'_travada'];
+  return `<div class="prod"><div class="row sp"><span>${nome}${tr?' <span class="tag" style="background:var(--bad);color:#fff">TRAVADA</span>':''}</span><b>${dec(ml,1)} ml${lim?' de '+dec(lim,0):''}</b></div>${lim?`<div class="lvl ${ml>lim*.8?'low':''}"><i style="width:${Math.min(100,ml/lim*100)}%"></i></div>`:''}</div>`};
+ $('#sBom').innerHTML=(dev?ln('Dosagem automática',d.auto_ligado?'ligada':'desligada',d.auto_ligado?0:1)+ln('Agora',esc(ativa?'dosando '+BNOME[d.bomba_ativa]:(d.motivo||'—')),ativa?0:null)
+   +`<p class="mut" style="font-size:.85rem;margin-top:.7rem">Produto usado nas últimas 24 h</p>`+bomba('ph_menos','pH− (redutor)')+bomba('cloro','Cloro')
+   +ln('pH+ (elevador)','não instalada')
+   +ln('Vazão das bombas',dec(VAZAO_ML_S*60,1)+' ml/min')
+   +ln('Espera entre doses',mq?'2 min':'15 min')
+   +ln('Travas de segurança',mq?'desligadas na maquete':'trava após 3 doses sem efeito; até 10 min por bomba a cada 24 h')
+   +note('Sem bomba de pH+, o pH baixo só gera aviso e segura o cloro.'):note('Aguardando o estado do ESP32.'));
+ $('#sysDest').disabled=!dev;
+ // metas e regras
+ if(dev){const pa=+d.ph_alvo||7.4,oa=+d.orp_alvo_mv||700;
+  $('#sMet').innerHTML=ln('pH alvo',dec(pa,1))+ln('Liga o pH−','acima de '+dec(pa+0.2,1)+' (para em '+dec(pa+0.1,1)+')')
+   +ln('pH baixo','abaixo de '+dec(pa-0.2,1)+': só aviso')
+   +ln('ORP alvo',oa+' mV')+ln('Liga o cloro','abaixo de '+(oa-50)+' mV (para em '+(oa-20)+' mV)')
+   +ln('Teto do cloro','nunca acima de '+(oa+50)+' mV')
+   +ln('Cloro só com pH entre',dec(Math.min(7.2,pa-0.2),1)+' e '+dec(Math.max(7.8,pa+0.2),1))
+   +ln('Volume do reservatório',d.volume_l!=null?dec(d.volume_l,d.volume_l<100?1:0)+' L':'—')
+   +ln('Pulso manual',d.pulso_s!=null?d.pulso_s+' s (≈ '+dec(d.pulso_s*VAZAO_ML_S,1)+' ml)':'—')
+   +ln('Antes de dosar','3 leituras seguidas fora da faixa, com a água estável')
+   +note('O volume entra no cálculo da dose. Para mudar metas e volume, use o card Controle do ESP32 na tela Início.')}
+ else $('#sMet').innerHTML=note('Aguardando a configuração do ESP32.');
+ // calibração das sondas
+ if(dev){const idade=t=>t?Math.floor((Date.now()-new Date(t))/864e5):null,cal=(ok,t)=>{const i=idade(t);return !ok?['não calibrado',2]:i==null?['calibrado (sem data)',0]:i>30?[`vencida (há ${i} dias)`,1]:[`calibrado há ${i} dia(s)`,0]};
+  const p=cal(d.cal_ph_ok,d.cal_ph_em),o=cal(d.cal_orp_ok,d.cal_orp_em);
+  $('#sCal').innerHTML=ln('Sonda de pH',p[0],p[1])+ln('Data (pH)',d.cal_ph_em?fmt(new Date(d.cal_ph_em)):'—')+ln('Tampões usados',d.tampoes?esc(d.tampoes.replace(/\./g,',').replace(/\//g,' / ')):'—')
+   +ln('Sonda de ORP',o[0],o[1])+ln('Data (ORP)',d.cal_orp_em?fmt(new Date(d.cal_orp_em)):'—')
+   +ln('Ajuste do ORP',d.orp_ajuste_mv!=null?(d.orp_ajuste_mv>0?'+':'')+d.orp_ajuste_mv+' mV':'—')+ln('Sachê de ORP',d.orp_sache_mv!=null?d.orp_sache_mv+' mV':'—')
+   +note(`A calibração é feita no menu do aparelho (Calibração › Calibrar pH / ORP) e vale 30 dias.${mq?'':' Na piscina, o cloro só é dosado com o ORP calibrado.'}`)}
+ else $('#sCal').innerHTML=note('Aguardando a configuração do ESP32.');
+ // doses e alarmes
+ $('#sEvt').innerHTML=evts.length?evts.map(e=>{const al=!['dose','manual','destravado'].includes(e.evento),b=BNOME[e.bomba]&&e.bomba!=='nenhuma'?BNOME[e.bomba]:'';
+   return `<div class="li2"><span class="mut">${fmt(new Date(e.ocorrido_em||e.created_at))}</span><span>${al?dot(2)+' ':''}<b>${EVN[e.evento]||esc(e.evento)}</b>${b?' · '+b:''}</span><span class="mut">${e.volume_ml!=null&&+e.volume_ml>0?dec(e.volume_ml,1)+' ml · ':''}${e.duracao_ms?dec(e.duracao_ms/1000,1)+' s':''}${e.ph!=null?' · pH '+dec(e.ph,2):''}${e.orp_mv!=null?' · '+(+e.orp_mv).toFixed(0)+' mV':''}</span></div>`}).join('')
+  :`<p class="mut" style="padding:.8rem 0">${tbl.evt===false?'Sem acesso à tabela '+T_EVT+'.':'Nenhuma dose registrada ainda.'}</p>`;
+ // comandos
+ $('#sCmd').innerHTML=cmds.length?cmds.map(c=>{const s=CMDS[c.status]||[1,c.status];
+   return `<div class="li2"><span class="mut">${fmt(new Date(c.created_at))}</span><span><b>${CMDN[c.comando]||esc(c.comando)}</b>${c.valor!=null?' · '+String(+c.valor).replace('.',',')+(CMDU[c.comando]||''):''}</span><span>${dot(s[0])} ${s[1]}</span></div>`}).join('')
+  :`<p class="mut" style="padding:.8rem 0">${tbl.cmd===false?'Sem acesso à tabela '+T_CMD+'.':'Nenhum comando enviado ainda.'}</p>`;
+}
+$('#sysMed').onclick=()=>cmd('medir',null,'Medir agora');
+$('#sysDest').onclick=()=>{if(confirm('Destravar as bombas? Antes, confira sonda, tanque e mangueira.'))cmd('destravar',null,'Destravar bombas')};
+$('#sysRef').onclick=async()=>{await load();toast(tbl.read?'Dados atualizados.':net.err)};
+
 /* médias, contagem e exportação */
+const avgW=(a,k)=>{let s=0,w=0;a.forEach(x=>{if(!isNaN(x[k])){s+=x[k]*x.n;w+=x.n}});return w?s/w:NaN};
 function renderAvg(){
- const one=(id,k)=>{const f=n=>{const v=avgW(hist.filter(r=>r.t>=Date.now()-n*864e5),k);return isNaN(v)?'—':v.toFixed(k=='cl'?0:2)};
+ const one=(id,k,dec,un)=>{const f=n=>{const v=avgW(series(n),k);return isNaN(v)?'—':v.toFixed(dec)+un};
   $(id).innerHTML=`<span>Média 7 dias: <b>${f(7)}</b></span><span>Média 30 dias: <b>${f(30)}</b></span>`};
- one('#avPh','ph');one('#avCl','cl')}
+ one('#avPh','ph',2,'');one('#avOrp','orp',0,' mV')}
 function renderCount(){
- const day=new Date();day.setHours(0,0,0,0);
- const real=demo?[]:rows,total=demo?0:(net.total??rows.length),h=demo?0:(net.hoje??real.filter(r=>r.t>=day).length),s7=demo?0:(net.c7??real.filter(r=>r.t>=Date.now()-7*864e5).length);
- $('#cCount').innerHTML=`<h3>Medições feitas</h3><div class="cnt" style="margin-top:.6rem"><div><b>${total}</b><span class="mut">no total</span></div><div><b>${s7}</b><span class="mut">em 7 dias</span></div><div><b>${h}</b><span class="mut">hoje</span></div></div>`}
-$('#exGo').onclick=async()=>{
- if(demo)return toast('Ainda não há medições reais para exportar.');
- const v=$('#exSel').value,days=v=='all'?null:+v,btn=$('#exGo');btn.disabled=true;
- let d=null;
- if(sb){let all=[],from=0,err=false;
-  for(;;){let q=sb.from(T_READ).select('created_at,ph,orp_mv').eq('dispositivo_id',DISP);if(days)q=q.gte('created_at',new Date(Date.now()-days*864e5).toISOString());
-   const r=await q.order('created_at',{ascending:false}).range(from,from+999);
-   if(r.error){err=true;break}all=all.concat(r.data);if(r.data.length<1000||from>=200000)break;from+=1000}
-  if(!err)d=all.map(norm).filter(valid).sort((a,b)=>b.t-a.t)}
- if(!d)d=rows.filter(r=>!days||r.t>=Date.now()-days*864e5);
- btn.disabled=false;
- if(!d.length)return toast('Não há medições nesse período.');
- const out=['data_hora;ph;orp_mv;status',...d.map(r=>[fmt(r.t),r.ph.toFixed(2).replace('.',','),r.cl.toFixed(0),LBL[Math.max(phS(r.ph),clS(r.cl))]].join(';'))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv;charset=utf-8'}));a.download=`aquasense-${v=='all'?'todos':v+'dias'}.csv`;a.click();toast(d.length+' medições exportadas.')};
+ const v=x=>x==null?'—':x.toLocaleString('pt-BR');
+ const info=cnt.at?(cnt.aprox?`Contagem só das leituras carregadas no app. ${esc(cnt.err)}`:`Atualizado às ${cnt.at.toLocaleTimeString('pt-BR')}`):(tbl.read===false?esc(net.err):'Carregando...');
+ $('#cCount').innerHTML=`<h3>Medições feitas</h3><div class="cnt" style="margin-top:.6rem"><div><b>${v(cnt.total)}</b><span class="mut">no total</span></div><div><b>${v(cnt.d7)}</b><span class="mut">em 7 dias</span></div><div><b>${v(cnt.hoje)}</b><span class="mut">hoje</span></div></div><p class="when">${info}</p>`}
+$('#exGo').onclick=()=>{const v=$('#exSel').value;exportCsv(v=='all'?null:+v,v=='all'?'todos':v+'dias',$('#exGo'))};
+$('#csv').onclick=()=>exportCsv(period,period+'dias',$('#csv'));
 
 /* ESP32, diagnóstico e conexões */
 function espState(){
- if(dev&&dev.visto_em){const vt=new Date(dev.visto_em),on=dev.online&&(Date.now()-vt)/6e4<=ESP_TIMEOUT_MIN;
-  return on?{s:0,lbl:'Conectado',txt:'Último sinal '+ago(vt)+(dev.fw?'. Firmware '+esc(dev.fw)+(dev.modo?' ('+esc(dev.modo)+')':''):'')+'.'}:{s:2,lbl:'Sem sinal',txt:'Último sinal '+ago(vt)+'. Confira energia e Wi-Fi do ESP32.'}}
- if(demo||!rows.length)return net.db?{s:1,lbl:'Sem dados',txt:'Nenhuma leitura recebida ainda. Ligue o ESP32 e confira o Wi-Fi, a SUPABASE_URL e a chave no firmware.'}:{s:1,lbl:'Desconhecido',txt:'Não dá para saber: sem conexão com o banco.'};
- const m=(Date.now()-rows[0].t)/6e4;
- return m<=ESP_TIMEOUT_MIN?{s:0,lbl:'Conectado',txt:'Último envio '+ago(rows[0].t)+'.'}:{s:2,lbl:'Sem sinal',txt:'Último envio '+ago(rows[0].t)+'. Confira energia e Wi-Fi do ESP32.'}}
+ if(isPaused())return {s:0,lbl:'Pausado',txt:'O sistema está pausado, então o ESP32 não deve enviar medições.'};
+ const ts=[dev&&dev.visto_em,rows[0]&&rows[0].ca].filter(Boolean).map(x=>new Date(x)).filter(d=>!isNaN(d));
+ if(!ts.length)return net.db?{s:1,lbl:'Sem dados',txt:'Nenhuma leitura recebida ainda. Ligue o ESP32 e confira o Wi-Fi, a URL e a chave do Supabase no firmware.'}:{s:1,lbl:'Desconhecido',txt:'Não dá para saber: sem conexão com o banco.'};
+ const last=new Date(Math.max(...ts)),m=(Date.now()-last)/6e4,fw=dev&&dev.fw?` Firmware ${esc(dev.fw)}.`:'';
+ return m<=ESP_TIMEOUT_MIN?{s:0,lbl:'Conectado',txt:'Último envio '+ago(last)+'.'+fw}:{s:2,lbl:'Sem sinal',txt:'Último envio '+ago(last)+' ('+fmt(last)+'). Confira energia e Wi-Fi do ESP32.'}}
 function renderConn(){
  const es=espState();
- $('#connB').innerHTML=`<div class="kv">${dot(net.db===null?1:net.db?0:2)}<b>Banco de dados (Supabase)</b><small>${net.db===null?'Verificando...':net.db?`Conectado, resposta em ${net.ms} ms. Verificado às ${net.at.toLocaleTimeString('pt-BR')}.`:'Sem conexão. '+esc(net.err)}</small></div><div class="kv">${dot(es.s)}<b>ESP32: ${es.lbl}</b><small>${es.txt}</small></div>`}
-const calAge=t=>t?(Date.now()-new Date(t))/864e5:null;
+ $('#connB').innerHTML=`<div class="kv">${dot(net.db===null?1:net.db&&tbl.read!==false?0:2)}<b>Banco de dados (Supabase)</b><small>${net.db===null?'Verificando...':net.db&&tbl.read!==false?`Conectado, resposta em ${net.ms} ms. Verificado às ${(net.at||new Date()).toLocaleTimeString('pt-BR')}.`:esc(net.err)}</small></div><div class="kv">${dot(rtOk?0:1)}<b>Tempo real</b><small>${rtOk?'Ativo: cada medição do ESP32 aparece na hora.':'Indisponível: buscando medições novas a cada '+POLL_MS/1000+' s.'}</small></div><div class="kv">${dot(es.s)}<b>ESP32: ${es.lbl}</b><small>${es.txt}</small></div>`}
 function renderDiag(){
  const r=rows[0],R=[];let w=0;
  const add=(s,t,d)=>{w=Math.max(w,s);R.push(`<div class="kv">${dot(s)}<b>${t}</b><small>${d}</small></div>`)};
- add(net.db===null?1:net.db?0:2,'Banco de dados',net.db===null?'Ainda não verificado.':net.db?`Conectado (${net.ms} ms).`:'Sem conexão: '+esc(net.err));
+ add(net.db===null?1:net.db&&tbl.read!==false?0:2,'Banco de dados',net.db===null?'Ainda não verificado.':net.db&&tbl.read!==false?`Conectado (${net.ms} ms).`:esc(net.err));
  const tb=v=>v===null?'não verificada':v?'ok':'sem acesso';
- add([tbl.read,tbl.dev,tbl.est,tbl.cfg,tbl.hist].includes(false)?1:0,'Tabelas',`${T_READ}: ${tb(tbl.read)}, ${T_DEV}: ${tb(tbl.dev)}, ${T_EST}: ${tb(tbl.est)}, ${T_CFG}: ${tb(tbl.cfg)}, histórico 30 dias: ${tb(tbl.hist)}${tbl.cmd!==null?', '+T_CMD+': '+tb(tbl.cmd):''}.`);
+ add([tbl.read,tbl.cfg,tbl.dev].includes(false)?1:0,'Tabelas',`${T_READ}: ${tb(tbl.read)}, ${T_DEV}: ${tb(tbl.dev)}, ${T_CFG}: ${tb(tbl.cfg)}.`);
  const es=espState();add(es.s,'ESP32',es.txt);
- if(r&&!demo){
-  if(last&&last.diagnostico)add(last.nivel=='critico'?2:last.nivel=='atencao'?1:0,'Diagnóstico do ESP32',esc(last.diagnostico)+(last.confianca!=null?` (confiança ${last.confianca}%)`:'')+'.');
+ if(r){
   const wp=rows.slice(0,12),stuck=k=>wp.length>=10&&wp.every(x=>x[k]===wp[0][k]);
-  const sens=(k,nome,lo,hi,un,dk,cd)=>{const v=r[k],out=isNaN(v)||v<lo||v>hi,bad=last&&last[dk]===false;add(out||bad?2:stuck(k)?1:0,'Sensor de '+nome,out?'Leitura fora da faixa possível. Verifique o cabo e a sonda.':bad?'O ESP32 marcou o sensor como suspeito. Verifique o cabo e a sonda.':stuck(k)?'Valor igual nas últimas 10 leituras. A sonda pode estar parada.':'Leitura válida ('+v.toFixed(cd)+un+').')};
-  sens('ph','pH',0,14,'','diag_ph_ok',2);sens('cl','ORP (cloro)',100,1200,' mV','diag_orp_ok',0);
-  const n24=hist.filter(x=>x.t>=Date.now()-864e5).reduce((s,x)=>s+x.n,0);add(n24?0:1,'Leituras nas últimas 24 h',n24+' leituras recebidas.');
+  const sens=(k,nome,lo,hi,un,dec)=>{const v=r[k],out=isNaN(v)||v<lo||v>hi;add(out?2:stuck(k)?1:0,'Sensor de '+nome,isNaN(v)?'Sem leitura. Verifique o cabo e a sonda.':out?'Leitura fora da faixa possível. Verifique o cabo e a sonda.':stuck(k)?'Valor igual nas últimas 10 leituras. A sonda pode estar parada.':'Leitura válida ('+v.toFixed(dec)+un+').')};
+  sens('ph','pH',0,14,'',2);sens('orp','ORP',100,1200,' mV',0);
+  const n24=rows.filter(x=>x.t>=Date.now()-864e5).length;add(n24?0:1,'Leituras nas últimas 24 h',n24+(n24===rows.length&&!moreEnd?'+':'')+' leituras recebidas.');
  }else add(1,'Sensores','Sem leituras reais para analisar.');
+ if(dev){const d=x=>x?' em '+fmt(new Date(x)):'';add(dev.cal_ph_ok&&dev.cal_orp_ok?0:1,'Calibração no ESP32',`pH: ${dev.cal_ph_ok?'calibrado'+d(dev.cal_ph_em):'não calibrado'}. ORP: ${dev.cal_orp_ok?'calibrado'+d(dev.cal_orp_em):'não calibrado'}.`)}
+ const cal=cfg.calEm?(Date.now()-new Date(cfg.calEm))/864e5:null;
  const lim=cfg.calAuto?cfg.calAutoDias:30;
- if(dev){const p=calAge(dev.cal_ph_em),o=calAge(dev.cal_orp_em),tx=(ok,a)=>!ok?'nunca calibrado':a===null?'calibrado (sem data)':`feita há ${Math.round(a)} dia(s)`;
-  add(!dev.cal_ph_ok||(p!==null&&p>lim)||(dev.cal_orp_ok&&o!==null&&o>lim)?1:0,'Calibração',`pH: ${tx(dev.cal_ph_ok,p)}. ORP: ${tx(dev.cal_orp_ok,o)}.${p!==null&&p>lim?' Considere recalibrar.':''}`)}
- else{const cal=calAge(cfg.calEm);add(cal===null||cal>lim?1:0,'Calibração',cal===null?'Nunca registrada.':cal>lim?`Feita há ${Math.round(cal)} dias. Considere recalibrar.`:`Feita há ${Math.round(cal)} dia(s).`)}
- const st=stockVals(),low=STK.map((x,i)=>i).filter(i=>st[i]<stkLow(i)).map(stkName);
- add(low.length?1:0,'Armazenamento',low.length?'Pouco produto: '+low.map(esc).join(', ')+'.':'Níveis suficientes.');
- if(dev){const tr=['ph_menos','ph_mais','cloro'].filter(k=>dev[k+'_travada']).map(k=>BNOME[k]);
-  add(tr.length?2:dev.fluxo_ok===false?1:0,'Bombas',(dev.auto_ligado?'Dosagem automática ligada':'Dosagem automática desligada')+(dev.motivo?': '+esc(dev.motivo):'')+'.'+(tr.length?' Travada: '+tr.join(', ')+'. Confira e destrave no ESP32.':'')+(dev.fluxo_ok===false?' Sem fluxo de água.':'')+` Últimas 24 h: redutor ${(+dev.ph_menos_ml_24h||0).toFixed(1)} ml, cloro ${(+dev.cloro_ml_24h||0).toFixed(1)} ml.`)}
- else add(tbl.dev===false?1:0,'Bombas',tbl.dev===false?'Não consegui acessar '+T_DEV+'. O estado das bombas não aparece.':'Aguardando o estado do ESP32.');
+ add(cal===null||cal>lim?1:0,'Ajuste no app',cal===null?'Nunca registrado.':cal>lim?`Feito há ${Math.round(cal)} dias. Considere recalibrar.`:`Feito há ${Math.round(cal)} dia(s).`);
+ const trav=dev?['ph_menos','cloro'].filter(b=>dev[b+'_travada']).map(b=>BNOME[b]):[];
+ add(!dev||trav.length?1:0,'Bombas',!dev?'Sem estado do ESP32 ainda.':(trav.length?'Travada: '+trav.join(', ')+'. ':'')+`Dosagem automática ${dev.auto_ligado?'ligada':'desligada'}; ${esc(dev.motivo||'sem estado')}.`);
  $('#diag').innerHTML=`<p class="mut" style="margin:.3rem 0">${w==0?'Tudo funcionando.':w==1?'Há pontos de atenção.':'Há falhas que precisam de correção.'}</p>`+R.join('')}
-$('#diagRun').onclick=$('#connRun').onclick=async()=>{await reloadAll();toast('Conexão verificada.')};
+$('#diagRun').onclick=$('#connRun').onclick=async()=>{await load();toast(tbl.read?'Conexão verificada.':net.err)};
 
-/* calibração (ajuste do app, somado à leitura; a calibração real é feita no ESP32) */
+/* calibração */
 function renderCal(){
  const r=rows[0];
  $('#cPhRaw').textContent=r?`Sensor: ${(r.ph-cfg.calPh).toFixed(2)}. Com ajuste: ${r.ph.toFixed(2)}.`:'Sem leitura disponível.';
- $('#cClRaw').textContent=r?`Sensor: ${(r.cl-cfg.calCl).toFixed(0)} mV. Com ajuste: ${r.cl.toFixed(0)} mV.`:'Sem leitura disponível.';
- const dv=dev?` No ESP32: pH ${dev.cal_ph_em?'calibrado em '+fmt(new Date(dev.cal_ph_em)):dev.cal_ph_ok?'calibrado':'sem calibração'}, ORP ${dev.cal_orp_em?'calibrado em '+fmt(new Date(dev.cal_orp_em)):dev.cal_orp_ok?'calibrado':'sem calibração'}${dev.orp_ajuste_mv!=null&&dev.cal_orp_ok?' (ajuste '+dev.orp_ajuste_mv+' mV)':''}.`:'';
- $('#calEm').textContent=(cfg.calEm?'Último ajuste no app: '+fmt(new Date(cfg.calEm))+'.':'Nenhum ajuste no app.')+dv;
+ $('#cOrpRaw').textContent=r&&!isNaN(r.orp)?`Sensor: ${(r.orp-cfg.calOrp).toFixed(0)} mV. Com ajuste: ${r.orp.toFixed(0)} mV.`:'Sem leitura disponível.';
+ $('#calEm').textContent=cfg.calEm?'Última calibração: '+fmt(new Date(cfg.calEm)):'Nenhuma calibração registrada.';
  $('#swCalA').setAttribute('aria-pressed',!!cfg.calAuto);$('#calAB').hidden=!cfg.calAuto;$('#calAD').value=cfg.calAutoDias;
- if(cfg.calAuto){const base=(dev&&dev.cal_ph_em)||cfg.calEm,nx=base?new Date(new Date(base).getTime()+cfg.calAutoDias*864e5):null;
+ if(cfg.calAuto){const nx=cfg.calEm?new Date(new Date(cfg.calEm).getTime()+cfg.calAutoDias*864e5):null;
   $('#calAInfo').textContent=nx?(nx<=new Date()?'Calibração atrasada desde '+fmt(nx)+'.':'Próxima calibração: '+fmt(nx)+'.'):'Aguardando a primeira calibração.'}}
 $('#swCalA').onclick=async()=>{cfg.calAuto=!cfg.calAuto;cfg.calAutoDias=+$('#calAD').value||30;renderCal();await saveCfg(cfg.calAuto?'Calibração automática ativada.':'Calibração automática desativada.')};
 $('#calAD').onchange=async()=>{cfg.calAutoDias=+$('#calAD').value||30;renderCal();await saveCfg('Intervalo de calibração salvo.')};
-const calAuto=(k,ref,out)=>()=>{const r=rows[0],v=parseFloat($(ref).value);if(!r||demo)return toast('Preciso de uma leitura real do sensor para calcular.');if(isNaN(v))return toast('Digite o valor de referência.');
- $(out).value=(v-(r[k]-(k=='ph'?cfg.calPh:cfg.calCl))).toFixed(k=='ph'?2:0);toast('Ajuste calculado. Toque em Salvar calibração.')};
-$('#cPhA').onclick=calAuto('ph','#cPhR','#cPhO');$('#cClA').onclick=calAuto('cl','#cClR','#cClO');
-$('#calSave').onclick=async()=>{const a=parseFloat($('#cPhO').value),b=parseFloat($('#cClO').value);
- if(isNaN(a)||isNaN(b)||Math.abs(a)>3||Math.abs(b)>150)return toast('Ajustes: pH entre -3 e 3, ORP entre -150 e 150 mV.');
- cfg.calPh=a;cfg.calCl=b;cfg.calEm=new Date().toISOString();await saveCfg('Calibração salva.');load();loadHist()};
-$('#calReset').onclick=async()=>{cfg.calPh=0;cfg.calCl=0;$('#cPhO').value=0;$('#cClO').value=0;cfg.calEm=new Date().toISOString();await saveCfg('Ajustes zerados.');load();loadHist()};
+const calCalc=(k,ref,out,dec)=>()=>{const r=rows[0],v=parseFloat($(ref).value);if(!r||isNaN(r[k]))return toast('Preciso de uma leitura real do sensor para calcular.');if(isNaN(v))return toast('Digite o valor de referência.');
+ $(out).value=(v-(r[k]-(k=='ph'?cfg.calPh:cfg.calOrp))).toFixed(dec);toast('Ajuste calculado. Toque em Salvar calibração.')};
+$('#cPhA').onclick=calCalc('ph','#cPhR','#cPhO',2);$('#cOrpA').onclick=calCalc('orp','#cOrpR','#cOrpO',0);
+$('#calSave').onclick=async()=>{const a=parseFloat($('#cPhO').value),b=parseFloat($('#cOrpO').value);
+ if(isNaN(a)||Math.abs(a)>3)return toast('O ajuste do pH precisa ser um número entre -3 e 3.');
+ if(isNaN(b)||Math.abs(b)>100)return toast('O ajuste do ORP precisa ser um número entre -100 e 100 mV.');
+ cfg.calPh=a;cfg.calOrp=b;cfg.calEm=new Date().toISOString();await saveCfg('Calibração salva.');load()};
+$('#calReset').onclick=async()=>{cfg.calPh=0;cfg.calOrp=0;$('#cPhO').value=0;$('#cOrpO').value=0;cfg.calEm=new Date().toISOString();await saveCfg('Ajustes zerados.');load()};
 
 /* ---- alerts ---- */
-function checkNotify(){const r=rows[0];if(!r)return;const s=Math.max(phS(r.ph),clS(r.cl));if(!demo&&s==2&&lastS!=2&&ls.g('notif',false)&&'Notification'in window&&Notification.permission=='granted')new Notification('AquaSense: alerta na piscina',{body:tips(r).join(' ')});lastS=s}
-$('#bBell').onclick=()=>{const r=rows[0]||{ph:NaN,cl:NaN},a=[];if(!rows[0])a.push([1,'Nenhuma medição real recebida ainda']);if(phS(r.ph))a.push([phS(r.ph),'pH '+r.ph.toFixed(2)+' — '+LBL[phS(r.ph)]]);if(clS(r.cl))a.push([clS(r.cl),'Cloro (ORP) '+r.cl.toFixed(0)+' mV — '+LBL[clS(r.cl)]]);
- const st=stockVals();STK.forEach((x,i)=>st[i]<stkLow(i)&&a.push([1,esc(stkName(i))+' está acabando ('+st[i]+'%)']));
- if(dev){['ph_menos','ph_mais','cloro'].forEach(k=>dev[k+'_travada']&&a.push([2,'Bomba de '+BNOME[k]+' travada']));if(dev.fluxo_ok===false)a.push([1,'Sem fluxo de água: dosagem bloqueada'])}
- const es=espState();if(es.s==2)a.push([2,'ESP32 sem sinal']);
- $('#dlgB').innerHTML='<h2>Alertas</h2>'+(a.length?a.map(x=>`<div class="row">${dot(x[0])}<span>${x[1]}</span></div>`).join('')+'<p class="mut">'+tips(r).join(' ')+'</p>':'<div class="row">'+dot(0)+'<span>Tudo certo por aqui.</span></div>');$('#dlg').showModal()};
-// Atualizar: recarrega e pede uma medicao nova ao ESP32 (chega em ~10 s).
-$('#bRef').onclick=async()=>{await reloadAll();const id=await sendCmd('medir',true);toast(id?'Dados atualizados. Pedi uma medição nova ao ESP32.':'Dados atualizados.');if(id)waitCmd(id).then(s=>{if(s=='confirmado')setTimeout(load,4000)})};
-
-/* ---- tempo real: leitura nova e estado do ESP32 chegam sem recarregar ---- */
-function realtime(){
- if(!sb||rt)return;
- rt=sb.channel('aquasense-'+DISP)
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:T_READ,filter:'dispositivo_id=eq.'+DISP},p=>{
-   const r=norm(p.new);if(!valid(r))return;
-   if(demo)return load();
-   last=p.new;rows.unshift(r);if(rows.length>LIM_RAW)rows.pop();if(histRaw!==rows)histRaw.unshift(r);
-   ['total','c7','hoje'].forEach(k=>{if(net[k]!=null)net[k]++});
-   setSrc();renderAll()})
-  .on('postgres_changes',{event:'*',schema:'public',table:T_DEV,filter:'id=eq.'+DISP},p=>{if(p.new&&p.new.id){setDev(p.new);if(rows.length)renderAll()}})
-  .on('postgres_changes',{event:'*',schema:'public',table:T_EST,filter:'dispositivo_id=eq.'+DISP},()=>loadDev())
-  .subscribe();
-}
+function checkNotify(){const r=rows[0];if(!r)return;const s=st(r);if(s==2&&lastS!=2&&lastS!=-1&&ls.g('notif',false)&&'Notification'in window&&Notification.permission=='granted')new Notification('AquaSense: alerta na piscina',{body:tips(r).join(' ')});lastS=s}
+$('#bBell').onclick=()=>{const r=rows[0],a=[];
+ if(r){if(phS(r.ph))a.push([phS(r.ph),'pH '+r.ph.toFixed(2)+' — '+LBL[phS(r.ph)]]);
+  if(isNaN(r.orp))a.push([1,'ORP sem leitura']);else if(orS(r.orp))a.push([orS(r.orp),'ORP '+r.orp.toFixed(0)+' mV — '+LBL[orS(r.orp)]])}
+ else a.push([1,'Nenhuma medição recebida ainda.']);
+ $('#dlgB').innerHTML='<h2>Alertas</h2>'+(a.length?a.map(x=>`<div class="row">${dot(x[0])}<span>${x[1]}</span></div>`).join('')+(r?'<p class="mut">'+tips(r).join(' ')+'</p>':''):'<div class="row">'+dot(0)+'<span>Tudo certo por aqui.</span></div>');$('#dlg').showModal()};
+$('#bRef').onclick=async()=>{await load();toast(tbl.read?'Dados atualizados.':net.err)};
 
 /* ---- auth ---- */
 let mode='in';
@@ -682,11 +846,19 @@ $('#form').onsubmit=async e=>{e.preventDefault();const m=$('#lmsg');m.className=
  if(r.error){m.textContent=trErr(r.error.message);return}
  if(mode=='up'&&!r.data.session){m.className='msg ok';m.textContent='Conta criada! Confirme o link enviado ao seu e-mail e depois entre.'}};
 $('#goog').onclick=async()=>{if(!sb)return;const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0].split('?')[0]}});if(r.error)$('#lmsg').textContent='Login com Google indisponível: '+r.error.message};
-$('#out').onclick=async()=>{if(SKIP_LOGIN)return toast('Login desativado no modo teste.');clearInterval(timer);if(rt){sb.removeChannel(rt);rt=null}await sb.auth.signOut();user=null;view('login')};
-function enter(){ls.s('intro',true);view('app');profile();renderStock();loadCfg().catch(()=>{}).finally(()=>{load().then(loadHist);loadDev();checkAgenda()});realtime();clearInterval(timer);let tk=0;timer=setInterval(()=>{load();loadDev();checkAgenda();if(++tk%10==0)loadHist()},30000)}
-function profile(){const m=user.user_metadata||{},n=m.full_name||m.name||user.email.split('@')[0],pic=m.avatar_url||m.picture;
- $('#uName').textContent=n;$('#uMail').textContent=user.email;$('#uProv').textContent=(user.app_metadata&&user.app_metadata.provider=='google')?'Conta Google':'Conta de e-mail';
- $('#av').innerHTML=pic?`<img class="avatar" src="${pic}" alt="Foto de ${n}" referrerpolicy="no-referrer">`:`<div class="avatar" aria-hidden="true">${n[0].toUpperCase()}</div>`}
+$('#out').onclick=async()=>{if(SKIP_LOGIN)return toast('Login desativado no modo teste.');clearInterval(timer);if(rt){sb.removeChannel(rt);rt=null;rtOk=false}await sb.auth.signOut();user=null;view('login')};
+function enter(){
+ ls.s('intro',true);view('app');profile();renderAll();
+ loadCfg().catch(()=>{}).finally(async()=>{await load();startRT()});
+ clearInterval(timer);let k=0;
+ timer=setInterval(()=>{k++;fetchNew();
+  if(k%2==0)loadCounts().then(renderCount);
+  if(k%4==0){Promise.all([loadDev(),loadEvts(),loadCmds()]).then(()=>{renderConn();renderDiag();renderPump();renderSysPage()})}
+  if(k%20==0)loadHist().then(()=>{renderHist();renderAvg()});
+  renderHome();renderConn()},POLL_MS)}
+function profile(){const m=user.user_metadata||{},n=m.full_name||m.name||(user.email||'?').split('@')[0],pic=m.avatar_url||m.picture;
+ $('#uName').textContent=n;$('#uMail').textContent=user.email||'';$('#uProv').textContent=(user.app_metadata&&user.app_metadata.provider=='google')?'Conta Google':'Conta de e-mail';
+ $('#av').innerHTML=pic?`<img class="avatar" src="${esc(pic)}" alt="Foto de ${esc(n)}" referrerpolicy="no-referrer">`:`<div class="avatar" aria-hidden="true">${esc(n[0].toUpperCase())}</div>`}
 
 /* ---- intro ---- */
 let sl=0;function goSl(i){sl=Math.max(0,Math.min(2,i));$('#track').style.transform=`translateX(-${sl*100}%)`;$$('#dots i').forEach((d,j)=>d.classList.toggle('on',j==sl));$('#nt').textContent=sl==2?'Começar':'Próxima'}
@@ -695,7 +867,7 @@ function endIntro(){ls.s('intro',true);view('login')}
 
 /* ---- nav ---- */
 $$('nav.tabs button').forEach(b=>b.onclick=()=>{$$('nav.tabs button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');$$('.page').forEach(p=>p.hidden=p.id!='p-'+b.dataset.p);$('#main').scrollTop=0});
-$('#d15').onclick=()=>{period=15;renderHist()};$('#d30').onclick=()=>{period=30;renderHist()};$('#csv').onclick=csv;$('#pump').onclick=togglePump;
+$('#d15').onclick=()=>{period=15;renderHist()};$('#d30').onclick=()=>{period=30;renderHist()};
 
 /* ---- acessibilidade ---- */
 const A0={fs:100,hc:0,dark:0,dys:0,nomo:0,ul:0,sp:0,gray:0};let A=Object.assign({},A0,ls.g('a11y',{}));
@@ -715,10 +887,11 @@ $('#swNot').onclick=async()=>{let on=!ls.g('notif',false);if(on){if(!('Notificat
 
 /* ---- boot ---- */
 setInterval(()=>$('#clk').innerHTML=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'})+'<br><b>'+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'</b>',1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&user)fetchNew()}); // celular voltou do segundo plano: atualiza na hora
 (async function(){
  applyA();$('#swNot').setAttribute('aria-pressed',ls.g('notif',false));
- if(SKIP_LOGIN){user={email:'teste@aquasense.com',user_metadata:{full_name:'Visitante'},app_metadata:{}};enter();return}
  let s=null;if(sb){try{s=(await sb.auth.getSession()).data.session}catch{}}
+ if(SKIP_LOGIN){user=s?s.user:{email:'teste@aquasense.com',user_metadata:{full_name:'Visitante'},app_metadata:{}};enter();return}
  if(s){user=s.user;enter()}else view(ls.g('intro',false)?'login':'intro');
  if(sb)sb.auth.onAuthStateChange((e,ses)=>{if(ses&&!user){user=ses.user;enter()}});
 })();
