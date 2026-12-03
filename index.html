@@ -127,6 +127,7 @@ input[type=date],input[type=time],input[type=number]{width:100%;min-height:46px;
 #banner .strip .mut{font-size:.86rem!important;line-height:1.35}
 #banner .strip .dot{width:18px;height:18px}#banner .strip .ex{width:22px;height:22px;font-size:14px}
 .danger{position:sticky;top:0;z-index:5;background:var(--dng);color:#fff;border-radius:16px;padding:.9rem 1.1rem;display:flex;gap:.7rem;align-items:flex-start;margin-bottom:1rem}
+#dangerX{flex:none;width:36px;height:36px;margin:-.3rem -.4rem 0 0;color:#fff}#dangerX:hover{background:#fff3}
 html.hc .danger{background:#000;color:#fff;border:3px solid #fff}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
 .kv small{grid-column:2;color:var(--mut);font-size:.88rem}
@@ -615,11 +616,14 @@ function dangerReasons(r){const o=[],L=orpLim();
  if(r.ph>8)o.push(`pH muito alto (${r.ph.toFixed(2)}): o cloro perde efeito e a água pode irritar.`);
  if(r.orp<L.a)o.push(`ORP muito baixo (${r.orp.toFixed(0)} mV): a água não está desinfetada.`);
  if(r.orp>L.d)o.push(`ORP muito alto (${r.orp.toFixed(0)} mV): excesso de sanitizante, risco de irritação em pele, olhos e vias respiratórias.`);return o}
+let dangerOff=null;
 function renderDanger(){
  const r=rows[0],bad=r&&st(r)==2,box=$('#danger');
- if(!bad){box.hidden=true;lastDanger=false;return}
- const d=dangerReasons(r);
- box.innerHTML=`<b class="ex" style="background:#fff;color:var(--dng)" aria-hidden="true">!</b><div><b>Piscina perigosa para uso. Não entre na água.</b><br>${d.join('<br>')}</div>`;box.hidden=false;
+ if(!bad){box.hidden=true;lastDanger=false;dangerOff=null;return}
+ const d=dangerReasons(r),key=d.join('|');
+ if(dangerOff===key){box.hidden=true;return} // fechado pelo usuário: só volta se o problema mudar
+ box.innerHTML=`<b class="ex" style="background:#fff;color:var(--dng)" aria-hidden="true">!</b><div style="flex:1"><b>Piscina perigosa para uso. Não entre na água.</b><br>${d.join('<br>')}</div><button class="ibtn" id="dangerX" aria-label="Fechar aviso"><svg class="ic"><use href="#i-x"/></svg></button>`;box.hidden=false;
+ $('#dangerX').onclick=()=>{dangerOff=key;box.hidden=true};
  if(!lastDanger){lastDanger=true;$('#dlgB').innerHTML='<h2>Piscina perigosa para uso</h2><p>Não entre na água até corrigir:</p>'+d.map(x=>`<div class="row">${dot(2)}<span>${x}</span></div>`).join('')+'<p class="mut">'+tips(r).join(' ')+'</p>';if(!$('#dlg').open)$('#dlg').showModal()}
 }
 
