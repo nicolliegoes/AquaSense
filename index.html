@@ -161,7 +161,28 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
 @media(max-width:600px){.li2{grid-template-columns:1fr}}
 .st{margin:.4rem 0 .2rem;padding:.6rem .8rem;border-radius:12px;background:var(--bg);font-size:.92rem}
 .sub{font-size:1.02rem;margin-top:1.1rem}
-.ctl2{display:grid;align-items:start}
+.ctl2{display:grid;align-items:stretch}
+.ctlL{display:flex;flex-direction:column}
+.ctlL .plive{flex:1;align-content:center;gap:.9rem;padding:1.1rem 1.2rem;min-height:180px}
+.ctlL .plive b{font-size:1.1rem}
+.ctlL .plive .lvl{height:14px}
+.ctlL .pchips{display:grid;grid-template-columns:1fr 1fr}
+.ctlL .pchip{text-align:center;padding:.55rem .6rem;font-size:.92rem;border-radius:12px}
+/* perfil */
+.pgrid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.exrow{display:grid;gap:.8rem;align-items:end}
+.exrow .btn{min-height:46px;padding:0 2rem}
+@media(min-width:720px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.exrow{grid-template-columns:1fr auto}}
+/* página Sistema: 2 colunas, cards da mesma linha com a mesma altura */
+.sgrid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.sgrid>.card{display:flex;flex-direction:column}
+.sgrid>.card>.list{flex:1;max-height:380px;margin-top:.5rem}
+.sgrid .push{margin-top:auto;padding-top:.8rem}
+.calg{display:grid;gap:1.2rem}
+#sEvt .li2{grid-template-columns:minmax(100px,auto) 1fr}
+#sEvt .li2>span:nth-child(3){grid-column:2;font-size:.85rem}
+#sEvt .li2>span:nth-child(3):empty{display:none}
+@media(min-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.calg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}}
 </style>
 </head>
 <body>
@@ -235,10 +256,11 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
     <div class="card" id="cOrp"></div>
     <div class="card" id="cPump">
      <div class="row sp"><h3>Controle do ESP32</h3><svg class="ic"><use href="#i-pow"/></svg></div>
+     <div class="ctl2"><div class="ctlL">
      <div class="st" id="ctlInfo" aria-live="polite">Aguardando o estado do ESP32.</div>
      <div class="plive" id="pumpLive" aria-live="polite"></div>
+     </div><div>
      <button class="sw" id="swEspAuto" aria-pressed="false">Dosagem automática<span class="t"></span></button>
-     <div class="ctl2"><div>
      <h3 class="sub">Dose manual</h3>
      <div class="f2" style="margin-top:.5rem">
       <label>Bomba<select id="dsB"><option value="ph_menos">pH− (redutor)</option><option value="cloro">Cloro</option></select></label>
@@ -249,14 +271,6 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
       <button class="btn sm" id="dsGo">Dosar</button>
       <button class="btn sm bad" id="stopAll">Parar tudo</button>
      </div>
-     </div><div>
-     <h3 class="sub">Ajustes do ESP32</h3>
-     <div class="f2" style="margin-top:.5rem">
-      <label>pH alvo<input id="ajPh" type="number" min="7.2" max="7.6" step="0.1"></label>
-      <label>ORP alvo (mV)<input id="ajOrp" type="number" min="550" max="750" step="10"></label>
-     </div>
-     <label style="margin-top:.6rem">Volume de água do reservatório (litros)<input id="ajVol" type="number" min="0.5" max="50" step="0.1"></label>
-     <button class="btn alt sm" id="ajGo" style="margin-top:.8rem">Salvar ajustes no ESP32</button>
      </div></div>
      <p class="mut" id="cmdSt" style="font-size:.85rem;margin-top:.7rem" aria-live="polite"></p>
     </div>
@@ -300,24 +314,24 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
   <section id="p-sys" class="page stack" hidden>
    <div class="row sp" style="flex-wrap:wrap"><h2>Sistema</h2><div class="row"><button class="btn alt sm" id="sysMed">Medir agora</button><button class="btn sm" id="sysRef"><svg class="ic"><use href="#i-ref"/></svg>Atualizar</button></div></div>
    <p class="mut" id="sysCmdSt" style="font-size:.85rem" aria-live="polite"></p>
-   <div class="grid">
+   <div class="sgrid">
     <div class="card"><div class="row sp"><h3>Estado do ESP32</h3><svg class="ic"><use href="#i-gear"/></svg></div><div id="sEsp"></div></div>
     <div class="card"><h3>Sensores agora</h3><div id="sSen"></div></div>
-    <div class="card"><h3>Bombas</h3><div id="sBom"></div><button class="btn alt sm" id="sysDest" style="margin-top:.8rem">Destravar bombas</button></div>
+    <div class="card"><h3>Bombas</h3><div id="sBom"></div><div class="push"><button class="btn alt sm" id="sysDest">Destravar bombas</button></div></div>
     <div class="card"><h3>Metas e regras da dosagem</h3><div id="sMet"></div></div>
     <div class="card"><h3>Calibração das sondas (ESP32)</h3><div id="sCal"></div></div>
     <div class="card"><div class="row sp"><h3>Diagnóstico do sistema</h3><button class="btn alt sm" id="diagRun">Testar</button></div><div id="diag"></div></div>
-    <div class="card wide"><h3>Últimas doses e alarmes</h3><div class="list" id="sEvt"></div></div>
+    <div class="card"><h3>Últimas doses e alarmes</h3><div class="list" id="sEvt"></div></div>
     <div class="card"><h3>Comandos enviados ao ESP32</h3><div class="list" id="sCmd"></div></div>
-    <div class="card"><h3>Ajuste fino das leituras (no app)</h3>
+    <div class="card wide"><h3>Ajuste fino das leituras (no app)</h3>
      <p class="mut" style="font-size:.9rem;margin:.3rem 0 1rem">O ajuste (offset) é somado à leitura do sensor. Os dados originais do banco não são alterados.</p>
      <div class="stack" style="gap:1.2rem">
-      <div><h3 style="font-size:1.1rem">Sensor de pH</h3><p class="mut" id="cPhRaw" style="font-size:.9rem"></p>
+      <div class="calg"><div><h3 style="font-size:1.1rem">Sensor de pH</h3><p class="mut" id="cPhRaw" style="font-size:.9rem"></p>
        <div class="f2" style="margin-top:.5rem"><label>Ajuste (offset)<input id="cPhO" type="number" step="0.01" value="0"></label><label>Valor de referência<input id="cPhR" type="number" step="0.01" placeholder="ex.: 7.00"></label></div>
        <button class="btn alt sm" id="cPhA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div>
       <div><h3 style="font-size:1.1rem">Sensor de ORP</h3><p class="mut" id="cOrpRaw" style="font-size:.9rem"></p>
        <div class="f2" style="margin-top:.5rem"><label>Ajuste (offset, mV)<input id="cOrpO" type="number" step="1" value="0"></label><label>Valor de referência (mV)<input id="cOrpR" type="number" step="1" placeholder="ex.: 256"></label></div>
-       <button class="btn alt sm" id="cOrpA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div>
+       <button class="btn alt sm" id="cOrpA" style="margin-top:.6rem">Calcular ajuste pela referência</button></div></div>
       <p class="mut" id="calEm" style="font-size:.9rem"></p>
       <div><button class="sw" id="swCalA" aria-pressed="false">Calibração automática<span class="t"></span></button>
        <div id="calAB" hidden style="margin-top:.8rem"><label>Repetir a cada<select id="calAD"><option value="7">7 dias</option><option value="15">15 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option></select></label><p class="mut" id="calAInfo" style="font-size:.9rem;margin-top:.5rem"></p><p class="mut" style="font-size:.85rem">O app agenda; o ESP32 precisa executar a calibração.</p></div></div>
@@ -327,7 +341,7 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
    </div>
   </section>
   <section id="p-prof" class="page stack" hidden>
-   <div class="grid">
+   <div class="pgrid">
     <div class="card" style="display:grid;justify-items:center;gap:.5rem;text-align:center;position:relative">
      <button class="ibtn" id="bAcc" style="position:absolute;right:8px;top:8px;opacity:.55" aria-label="Acessibilidade (Alt+A)" aria-expanded="false"><svg class="ic"><use href="#i-acc"/></svg></button>
      <div id="av"></div><h2 id="uName"></h2><p class="mut" id="uMail"></p><span class="tag" id="uProv"></span>
@@ -336,10 +350,10 @@ select{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line
      <button class="sw" id="swDark" aria-pressed="false">Modo escuro<span class="t"></span></button>
      <button class="sw" id="swNot" aria-pressed="false">Avisar quando houver alerta<span class="t"></span></button>
     </div>
-    <div class="card"><h3>Exportar medições</h3>
-     <p class="mut" style="font-size:.9rem;margin:.3rem 0 .8rem">Baixe as medições em CSV (data e hora, pH, ORP e situação).</p>
-     <label>Período<select id="exSel"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="all">Todos os dias</option></select></label>
-     <button class="btn" id="exGo" style="margin-top:.8rem"><svg class="ic"><use href="#i-dl"/></svg>Baixar CSV</button>
+    <div class="card wide"><div class="row sp"><h3>Exportar medições</h3><svg class="ic"><use href="#i-dl"/></svg></div>
+     <p class="mut" style="font-size:.95rem;margin:.4rem 0 1rem">Baixe as medições em CSV (data e hora, pH, ORP e situação). Abre no Excel ou no Google Planilhas.</p>
+     <div class="exrow"><label>Período<select id="exSel"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="all">Todos os dias</option></select></label>
+     <button class="btn" id="exGo"><svg class="ic"><use href="#i-dl"/></svg>Baixar CSV</button></div>
     </div>
     <div class="card wide" id="a11y" hidden><h3>Acessibilidade</h3><div class="grid" style="margin-top:.6rem" id="a11yL"></div>
      <div class="row" style="margin-top:1rem;flex-wrap:wrap"><button class="btn alt sm" id="fsM" aria-label="Diminuir texto">A−</button><button class="btn alt sm" id="fsP" aria-label="Aumentar texto">A+</button><button class="btn alt sm" id="speak"><svg class="ic"><use href="#i-snd"/></svg>Ouvir diagnóstico</button><button class="btn alt sm" id="rst">Restaurar</button></div></div>
@@ -523,7 +537,7 @@ async function exportCsv(days,name,btn){
 // precisa do supabase_v25_controle.sql rodado no banco e do firmware 2.5 no ESP32
 const BNOME={nenhuma:'nenhuma',ph_menos:'pH−',ph_mais:'pH+',cloro:'Cloro'};
 const maquete=()=>!dev||dev.modo!=='piscina';
-const LIM={seg:()=>maquete()?30:120,volMin:()=>maquete()?0.5:1000,volMax:()=>maquete()?50:100000};
+const LIM={seg:()=>maquete()?30:120};
 let cmdBusy=0;
 function renderPump(){
  const p=isPaused(),d=dev||{},auto=!!d.auto_ligado,ativa=d.bomba_ativa&&d.bomba_ativa!=='nenhuma';
@@ -531,10 +545,8 @@ function renderPump(){
   ?`Automático: <b>${auto?'ligado':'desligado'}</b> · Agora: <b>${esc(ativa?'dosando '+BNOME[d.bomba_ativa]:(d.motivo||'—'))}</b><br><span class="mut">Usado em 24 h: pH− ${(+d.ph_menos_ml_24h||0).toFixed(1).replace('.',',')} ml · cloro ${(+d.cloro_ml_24h||0).toFixed(1).replace('.',',')} ml${d.volume_l?' · reservatório '+String(+d.volume_l).replace('.',',')+' L':''}</span>`
   :'Aguardando o estado do ESP32.';
  $('#swEspAuto').setAttribute('aria-pressed',auto);
- const put=(id,v)=>{const e=$(id);if(v!=null&&document.activeElement!==e&&!e.dataset.dirty)e.value=+v};
- put('#ajPh',d.ph_alvo);put('#ajOrp',d.orp_alvo_mv);put('#ajVol',d.volume_l);
- $('#dsS').max=LIM.seg();$('#ajVol').min=LIM.volMin();$('#ajVol').max=LIM.volMax();$('#ajVol').step=maquete()?0.1:100;
- ['#swEspAuto','#dsGo','#ajGo'].forEach(s=>$(s).disabled=p||cmdBusy>0);
+ $('#dsS').max=LIM.seg();
+ ['#swEspAuto','#dsGo'].forEach(s=>$(s).disabled=p||cmdBusy>0);
  renderMl();renderPumpLive()}
 // bomba ligada agora: estado enviado pelo ESP32 (dispositivos.bomba_ativa) ou dose que acabou de começar
 // (eventos_dosagem chega no início da dose com a duração; serve até para doses curtas de 0,5 s)
@@ -592,18 +604,6 @@ $('#dsGo').onclick=()=>{const s=parseFloat($('#dsS').value),b=$('#dsB').value,mx
  if(isNaN(s)||s<0.5||s>mx)return toast(`Escolha um tempo entre 0,5 e ${mx} s.`);
  busy(()=>cmd('dose_'+b,s,`Dose de ${BNOME[b]} por ${String(s).replace('.',',')} s`))};
 $('#stopAll').onclick=()=>cmd('parar',null,'Parar tudo');   // emergência: nunca fica bloqueado
-['#ajPh','#ajOrp','#ajVol'].forEach(s=>$(s).addEventListener('input',()=>$(s).dataset.dirty=1));
-$('#ajGo').onclick=()=>{
- const ph=parseFloat($('#ajPh').value),orp=parseFloat($('#ajOrp').value),vol=parseFloat($('#ajVol').value),d=dev||{},L=[];
- if(isNaN(ph)||ph<7.2||ph>7.6)return toast('pH alvo: entre 7,2 e 7,6.');
- if(isNaN(orp)||orp<550||orp>750)return toast('ORP alvo: entre 550 e 750 mV.');
- if(isNaN(vol)||vol<LIM.volMin()||vol>LIM.volMax())return toast(`Volume: entre ${LIM.volMin()} e ${LIM.volMax()} litros.`);
- if(!(Math.abs(ph-(+d.ph_alvo))<0.001))L.push(['ph_alvo',ph,'pH alvo '+ph.toFixed(1).replace('.',',')]);
- if(!(Math.abs(orp-(+d.orp_alvo_mv))<0.5))L.push(['orp_alvo',orp,'ORP alvo '+orp+' mV']);
- if(!(Math.abs(vol-(+d.volume_l))<0.05))L.push(['volume',vol,'Volume '+String(vol).replace('.',',')+' L']);
- if(!L.length)return toast('Nada mudou.');
- busy(async()=>{await Promise.all(L.map(x=>cmd(...x)));['#ajPh','#ajOrp','#ajVol'].forEach(s=>delete $(s).dataset.dirty)})};
-
 /* ---- novos recursos ---- */
 const pad=n=>String(n).padStart(2,'0'),ld=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -738,7 +738,7 @@ function renderSysPage(){
    +ln('Volume do reservatório',d.volume_l!=null?dec(d.volume_l,d.volume_l<100?1:0)+' L':'—')
    +ln('Pulso manual',d.pulso_s!=null?d.pulso_s+' s (≈ '+dec(d.pulso_s*VAZAO_ML_S,1)+' ml)':'—')
    +ln('Antes de dosar','3 leituras seguidas fora da faixa, com a água estável')
-   +note('O volume entra no cálculo da dose. Para mudar metas e volume, use o card Controle do ESP32 na tela Início.')}
+   +note('O volume entra no cálculo da dose.')}
  else $('#sMet').innerHTML=note('Aguardando a configuração do ESP32.');
  // calibração das sondas
  if(dev){const idade=t=>t?Math.floor((Date.now()-new Date(t))/864e5):null,cal=(ok,t)=>{const i=idade(t);return !ok?['não calibrado',2]:i==null?['calibrado (sem data)',0]:i>30?[`vencida (há ${i} dias)`,1]:[`calibrado há ${i} dia(s)`,0]};
